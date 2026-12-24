@@ -853,26 +853,6 @@ section.section-history .history-head {
   padding-bottom: clamp(28px, 4vw, 48px);
 }
 
-section.section-privacy .privacy-intro {
-  display: flex;
-  align-items: center;
-}
-
-section.section-privacy .privacy-intro .kicker,
-section.section-privacy .privacy-intro .title {
-  display: none;
-}
-
-section.section-privacy .privacy-intro .compat {
-  margin-top: 0;
-  color: var(--ink-soft);
-  font-size: 0.96rem;
-}
-
-section.section-privacy .privacy-intro .compat svg {
-  color: var(--accent);
-}
-
 /* ------------------------------------------------------------------
    Download
 ------------------------------------------------------------------ */
