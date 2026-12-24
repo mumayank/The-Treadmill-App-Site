@@ -15,7 +15,7 @@
     "theme": "Base",
     "mode": "dark",
     "elapsedSecondsStart": 2521,
-    "elapsedSecondsEnd": 2531,
+    "elapsedSecondsEnd": 2532,
     "posterElapsedSeconds": 2524
   },
   "themes": [
@@ -103,14 +103,14 @@
       "loop": true,
       "autoplay": true,
       "poster": "media/dashboard-poster.webp",
-      "alt": "Ticking running dashboard clip, 42:01 to 42:11.",
+      "alt": "Ticking running dashboard clip, 42:01 to 42:12.",
       "theme": "Base",
       "themeIndex": 0,
       "mode": "dark",
       "state": "running",
       "elapsedSecondsStart": 2521,
       "progress": "70%",
-      "elapsedSecondsEnd": 2531
+      "elapsedSecondsEnd": 2532
     },
     {
       "key": "dashboard.poster",
@@ -118,7 +118,7 @@
       "type": "image/webp",
       "width": 1080,
       "height": 2400,
-      "bytes": 49368,
+      "bytes": 48878,
       "alt": "Running dashboard, dark, timer 42:04.",
       "theme": "Base",
       "themeIndex": 0,
