@@ -1,0 +1,32 @@
+# Project rules
+
+## Copy
+
+- Headings: 5 words max. Supporting lines: one short sentence. Labels: 1 to 3 words. No paragraphs.
+- Friendly tone. Keep copy free of legal boilerplate and brand-relationship wording.
+- Compatibility line stays exact: "Works with treadmills that speak FTMS, WiLink, or KingSmith."
+- Privacy stays tiny: local walks, no account, ads or tracking, Bluetooth only for the treadmill, internet only for updates.
+- CTA stays "Android APK, coming soon" until `apk/tread-control.apk` exists, then link that repo-root file.
+- No em dashes or en dashes in files, commands, commits or reports. Use a hyphen or rewrite.
+
+## Copy source
+
+- Canonical rules and target lines live in `docs/copy.md`. There is no separate copy data module.
+- Rendered page copy lives in `src/App.vue`, owned by worker/build-ui. This branch does not edit or wire it. Heading limits apply as soon as that rewrite lands.
+
+## Build and assets
+
+- Run `npm run verify` before every commit and push. It scans copy, public assets and config, then builds.
+- CI runs `npm run verify` before `npm run build` in `.github/workflows/deploy.yml`.
+- Enable the hook once per clone: `git config core.hooksPath .githooks`.
+- Keep assets local. No external scripts, fonts, images, analytics or trackers. Remote URLs belong only in metadata and docs.
+- Social preview is `public/og.png` (1200x630), generated locally; its CTA reads "Android APK, coming soon".
+- No new packages for checks. Keep the verify script dependency free.
+
+## Workflow
+
+- One worker per worktree for one unit of work. Edit only your own files. Never edit another worktree.
+- Merge only after review. Never push directly from a worker worktree.
+- Timebox each task to 10 minutes. Split or hand off if it runs longer.
+- Screenshots use real app views with selective device frames, only where they help. Demo numbers are fake.
+- Do not edit `src/App.vue`, `src/styles.css` or another worker's files unless your task owns them.
