@@ -161,7 +161,7 @@ function fail(key) {
 
 .frame {
   position: relative;
-  aspect-ratio: 9 / 16.5;
+  aspect-ratio: 9 / 20;
   overflow: hidden;
   border: 1px solid var(--hs-line);
   border-radius: 20px;

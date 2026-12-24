@@ -407,7 +407,7 @@ watch(
 .rail-shot img {
   display: block;
   width: 100%;
-  aspect-ratio: 9 / 16;
+  aspect-ratio: 9 / 20;
   object-fit: cover;
   object-position: top center;
   border: 1px solid var(--tr-line);

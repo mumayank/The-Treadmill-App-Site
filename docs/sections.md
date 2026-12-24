@@ -102,7 +102,7 @@ Small privacy block with four icon facts and one compatibility line.
 
 - Renders the compatibility line once: `Works with treadmills that speak FTMS, WiLink, or KingSmith.`
 - Facts stay as short single-sentence rows.
-- No legal or disclaimer copy.
+- No legal or formal copy.
 - Heading id is generated per instance.
 
 ## WhyStrip
