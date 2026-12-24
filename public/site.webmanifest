@@ -1,15 +1,31 @@
 {
-  "name": "Tread Control",
-  "short_name": "Tread Control",
-  "theme_color": "#f7f3eb",
-  "background_color": "#f7f3eb",
+  "name": "Walk",
+  "short_name": "Walk",
+  "theme_color": "#f6f2ea",
+  "background_color": "#f6f2ea",
   "display": "standalone",
   "start_url": "/The-Treadmill-App-Site/",
+  "scope": "/The-Treadmill-App-Site/",
   "icons": [
     {
       "src": "favicon.svg",
       "type": "image/svg+xml",
       "sizes": "any"
+    },
+    {
+      "src": "icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    },
+    {
+      "src": "apple-touch-icon.png",
+      "type": "image/png",
+      "sizes": "180x180"
     }
   ]
 }

@@ -1,5 +1,6 @@
 <script setup>
-import { Activity, Moon, Sun } from 'lucide-vue-next'
+import { Moon, Sun } from 'lucide-vue-next'
+import walkMark from '../assets/walk-mark.svg'
 
 defineProps({
   theme: {
@@ -15,11 +16,11 @@ defineEmits(['toggle-theme'])
   <header class="site-header">
     <div class="container">
       <nav class="site-nav" aria-label="Main navigation">
-        <a class="brand" href="#top" aria-label="Tread Control, back to top">
-          <span class="brand-mark" aria-hidden="true">
-            <Activity :size="16" :stroke-width="2.4" />
+        <a class="brand" href="#top" aria-label="Walk, back to top">
+          <span class="brand-mark">
+            <img :src="walkMark" alt="" width="30" height="30" aria-hidden="true" />
           </span>
-          <span>Tread Control</span>
+          <span>Walk</span>
         </a>
 
         <div class="nav-cluster">

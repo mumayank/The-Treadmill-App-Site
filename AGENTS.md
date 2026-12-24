@@ -4,9 +4,10 @@
 
 - Headings: 5 words max. Supporting lines: one short sentence. Labels: 1 to 3 words. No paragraphs.
 - Friendly tone. Keep copy free of legal boilerplate and brand-relationship wording.
+- Product name is Walk. The future APK artifact stays `apk/tread-control.apk`.
 - Compatibility line stays exact: "Works with treadmills that speak FTMS, WiLink, or KingSmith."
 - Privacy stays tiny: local walks, no account, ads or tracking, Bluetooth only for the treadmill, internet only for updates.
-- CTA stays "Android APK, coming soon" until `apk/tread-control.apk` exists, then link that repo-root file.
+- CTA stays "Android APK, coming out in a few hours." until `apk/tread-control.apk` exists, then link that repo-root file.
 - No em dashes or en dashes in files, commands, commits or reports. Use a hyphen or rewrite.
 
 ## Copy source
@@ -20,7 +21,8 @@
 - CI runs `npm run verify` before `npm run build` in `.github/workflows/deploy.yml`.
 - Enable the hook once per clone: `git config core.hooksPath .githooks`.
 - Keep assets local. No external scripts, fonts, images, analytics or trackers. Remote URLs belong only in metadata and docs.
-- Social preview is `public/og.png` (1200x630), generated locally; its CTA reads "Android APK, coming soon".
+- Brand icon is the real app figure: white tile with the pine ink `#123B2E` walking stick figure from `src/assets/walk-mark.svg` and `public/favicon.svg`. Generated icons live at `public/icon-192.png`, `public/icon-512.png` and `public/apple-touch-icon.png`. No generic Activity icon.
+- Social preview is `public/og.png` (1200x630), generated locally; its CTA reads "Android APK, coming out in a few hours.".
 - No new packages for checks. Keep the verify script dependency free.
 
 ## Workflow

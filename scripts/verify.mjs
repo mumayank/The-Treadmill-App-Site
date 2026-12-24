@@ -7,9 +7,29 @@ import { fileURLToPath } from 'node:url'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const siteUrl = 'https://mumayank.github.io/The-Treadmill-App-Site/'
+const sitePath = new URL(siteUrl).pathname
+const brandName = 'Walk'
+const cta = 'Android APK, coming out in a few hours.'
 const compatibility = 'Works with treadmills that speak FTMS, WiLink, or KingSmith.'
 const legacyAppHash = 'c4226590b6eec557b35827eb7d77c72d401d62ca8f589b289ffd7f2797533ebe'
 const rootCopyFiles = ['index.html', 'README.md', 'AGENTS.md']
+const brandFiles = [
+  ...rootCopyFiles,
+  'docs/copy.md',
+  'public/site.webmanifest',
+  'public/favicon.svg',
+  'src/assets/walk-mark.svg',
+  'src/App.vue',
+  'src/components/SiteHeader.vue',
+  'src/components/SiteFooter.vue',
+]
+const iconAssets = [
+  'src/assets/walk-mark.svg',
+  'public/favicon.svg',
+  'public/icon-192.png',
+  'public/icon-512.png',
+  'public/apple-touch-icon.png',
+]
 const configFiles = ['package.json', 'vite.config.js', '.github/workflows/deploy.yml', '.githooks/pre-commit']
 const textExtensions = new Set([
   '.vue', '.js', '.mjs', '.cjs', '.ts', '.css', '.scss', '.html', '.json', '.svg', '.md', '.txt', '.xml', '.webmanifest', '.yml', '.yaml',
@@ -38,6 +58,44 @@ function scanLines(file, content, test, label) {
     const hit = test(line)
     if (hit) errors.push(`${file}:${index + 1} ${label}${typeof hit === 'string' ? ` (${hit})` : ''}`)
   })
+}
+
+function attrValue(attrs, name) {
+  const pattern = new RegExp(`\\b${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s"'=<>]+))`, 'i')
+  const hit = pattern.exec(attrs)
+  return hit ? hit[1] ?? hit[2] ?? hit[3] ?? '' : ''
+}
+
+function metaContents(html, key) {
+  const values = []
+  const tags = html.match(/<meta\b[^>]*>/gi) ?? []
+  for (const tag of tags) {
+    const attrs = tag.replace(/^<meta\b/i, '').replace(/\/?>$/, '')
+    const name = attrValue(attrs, 'name') || attrValue(attrs, 'property')
+    if (name.toLowerCase() === key.toLowerCase()) values.push(attrValue(attrs, 'content'))
+  }
+  return values
+}
+
+function metaContent(html, key) {
+  return metaContents(html, key)[0] ?? ''
+}
+
+function linkHref(html, relToken, hrefNeedle) {
+  const tags = html.match(/<link\b[^>]*>/gi) ?? []
+  for (const tag of tags) {
+    const attrs = tag.replace(/^<link\b/i, '').replace(/\/?>$/, '')
+    const rels = attrValue(attrs, 'rel').toLowerCase().split(/\s+/)
+    const href = attrValue(attrs, 'href')
+    if (rels.includes(relToken) && href.includes(hrefNeedle)) return true
+  }
+  return false
+}
+
+function pngSize(file) {
+  const buffer = readFileSync(join(root, file))
+  if (buffer.length < 24 || buffer.toString('ascii', 1, 4) !== 'PNG') return null
+  return { width: buffer.readUInt32BE(16), height: buffer.readUInt32BE(20) }
 }
 
 const dashPattern = /[\u2013\u2014]|&mdash;|&ndash;|&#8211;|&#8212;|&#x2013;|&#x2014;/i
@@ -71,7 +129,7 @@ const stripAllowed = (text) => text
   .split(siteUrl).join('')
   .split(siteUrl.replace(/\/$/, '')).join('')
 
-const requiredFiles = [...rootCopyFiles, ...configFiles.filter((file) => !file.startsWith('.githooks')), 'public/site.webmanifest', 'public/robots.txt', 'public/favicon.svg', 'public/og.png', 'src/App.vue', 'src/main.js', 'docs/copy.md']
+const requiredFiles = [...rootCopyFiles, ...configFiles.filter((file) => !file.startsWith('.githooks')), 'public/site.webmanifest', 'public/robots.txt', 'public/og.png', ...iconAssets, 'src/App.vue', 'src/main.js', 'docs/copy.md']
 for (const file of requiredFiles) {
   if (!existsSync(join(root, file))) errors.push(`${file} is missing`)
 }
@@ -176,6 +234,158 @@ if (existsSync(join(root, 'index.html'))) {
   }, 'remote stylesheet or url() in index.html')
 }
 
+// Brand, CTA, icon, manifest and social metadata checks.
+for (const file of brandFiles) {
+  if (!existsSync(join(root, file))) {
+    if (!requiredFiles.includes(file)) errors.push(`${file} is missing`)
+    continue
+  }
+  const content = read(file)
+  scanLines(file, content, (line) => /\bTread Control\b/i.test(line), 'legacy brand name; use Walk')
+  scanLines(file, content, (line) => /\bcoming soon\b/i.test(line), `legacy CTA wording; use "${cta}"`)
+}
+
+if (existsSync(join(root, 'src/App.vue'))) {
+  const app = read('src/App.vue')
+  const buttons = [...app.matchAll(/<button\b[^>]*class="cta-button"[^>]*>[\s\S]*?<\/button>/g)]
+  if (buttons.length < 2) errors.push('src/App.vue must keep both download CTA buttons')
+  buttons.forEach((match, index) => {
+    if (!/\bdisabled\b/.test(match[0])) errors.push(`src/App.vue CTA button ${index + 1} must stay disabled`)
+    if (!match[0].includes(cta)) errors.push(`src/App.vue CTA button ${index + 1} must read "${cta}"`)
+  })
+  if (!app.includes('Walk dashboard clip')) errors.push('src/App.vue hero clip label must name Walk')
+  if (/42:01|42:12/.test(app)) errors.push('src/App.vue hero clip label must not cite the old timer values')
+}
+
+for (const file of ['README.md', 'AGENTS.md', 'docs/copy.md']) {
+  if (!existsSync(join(root, file))) continue
+  const content = read(file)
+  if (!/\bWalk\b/.test(content)) errors.push(`${file} must use the Walk brand name`)
+  if (!content.includes(cta)) errors.push(`${file} is missing the CTA "${cta}"`)
+  if (!content.includes('apk/tread-control.apk')) errors.push(`${file} must keep the future APK path apk/tread-control.apk`)
+  for (const asset of iconAssets) {
+    const name = asset.split('/').pop()
+    if (!content.includes(name)) errors.push(`${file} is missing the icon asset reference ${name}`)
+  }
+}
+
+let indexThemeColors = []
+if (existsSync(join(root, 'index.html'))) {
+  const html = read('index.html')
+  const titleMatch = html.match(/<title>([\s\S]*?)<\/title>/i)
+  const title = titleMatch ? titleMatch[1].replace(/\s+/g, ' ').trim() : ''
+  if (!title.startsWith(`${brandName} | `)) errors.push(`index.html title must start with "${brandName} | "`)
+  if (metaContent(html, 'og:site_name') !== brandName) errors.push(`index.html og:site_name must be "${brandName}"`)
+  for (const key of ['og:title', 'twitter:title']) {
+    if (!metaContent(html, key).includes(brandName)) errors.push(`index.html ${key} must use the ${brandName} brand`)
+  }
+  for (const key of ['og:image:alt', 'twitter:image:alt']) {
+    if (!metaContent(html, key).includes(cta)) errors.push(`index.html ${key} must include the CTA "${cta}"`)
+  }
+  if (!metaContent(html, 'description').trim()) errors.push('index.html meta description is missing')
+  if (metaContent(html, 'og:url') !== siteUrl) errors.push(`index.html og:url must be ${siteUrl}`)
+  if (!linkHref(html, 'canonical', siteUrl)) errors.push(`index.html canonical link must be ${siteUrl}`)
+  if (metaContent(html, 'og:image') !== `${siteUrl}og.png`) errors.push(`index.html og:image must be ${siteUrl}og.png`)
+  if (metaContent(html, 'twitter:image') !== `${siteUrl}og.png`) errors.push(`index.html twitter:image must be ${siteUrl}og.png`)
+  const linkChecks = [
+    ['icon', 'favicon.svg', 'favicon.svg icon link'],
+    ['apple-touch-icon', 'apple-touch-icon.png', 'apple-touch-icon link'],
+    ['manifest', 'site.webmanifest', 'web manifest link'],
+  ]
+  for (const [rel, needle, label] of linkChecks) {
+    if (!linkHref(html, rel, needle)) errors.push(`index.html is missing the ${label}`)
+  }
+  indexThemeColors = metaContents(html, 'theme-color').map((value) => value.toLowerCase())
+}
+
+if (existsSync(join(root, 'public/site.webmanifest'))) {
+  let manifest = null
+  try {
+    manifest = JSON.parse(read('public/site.webmanifest'))
+  } catch (error) {
+    errors.push(`public/site.webmanifest is not valid JSON: ${error.message}`)
+  }
+  if (manifest) {
+    if (manifest.name !== brandName) errors.push(`public/site.webmanifest name must be "${brandName}"`)
+    if (manifest.short_name !== brandName) errors.push(`public/site.webmanifest short_name must be "${brandName}"`)
+    if (manifest.start_url !== sitePath) errors.push(`public/site.webmanifest start_url must be ${sitePath}`)
+    if (manifest.scope !== undefined && manifest.scope !== sitePath) errors.push(`public/site.webmanifest scope must be ${sitePath}`)
+    for (const key of ['theme_color', 'background_color']) {
+      if (!/^#[0-9a-f]{6}$/i.test(manifest[key] ?? '')) errors.push(`public/site.webmanifest ${key} must be a hex color`)
+    }
+    if (indexThemeColors.length && manifest.theme_color && !indexThemeColors.includes(manifest.theme_color.toLowerCase())) {
+      errors.push('public/site.webmanifest theme_color must match a site theme-color meta value')
+    }
+    const icons = Array.isArray(manifest.icons) ? manifest.icons : []
+    const requiredIcons = [
+      ['favicon.svg', 'image/svg+xml', 'any'],
+      ['icon-192.png', 'image/png', '192x192'],
+      ['icon-512.png', 'image/png', '512x512'],
+      ['apple-touch-icon.png', 'image/png', '180x180'],
+    ]
+    for (const [src, type, sizes] of requiredIcons) {
+      const icon = icons.find((item) => item.src === src)
+      if (!icon) {
+        errors.push(`public/site.webmanifest is missing icon ${src}`)
+        continue
+      }
+      if (icon.type !== type) errors.push(`public/site.webmanifest ${src} must have type ${type}`)
+      if (icon.sizes !== sizes) errors.push(`public/site.webmanifest ${src} must have sizes ${sizes}`)
+    }
+    for (const icon of icons) {
+      const src = icon.src ?? ''
+      if (!src || /^(?:[a-z]+:)?\/\//i.test(src) || src.startsWith('/') || src.includes('..')) {
+        errors.push(`public/site.webmanifest icon src must be a relative local path: ${src || '(empty)'}`)
+        continue
+      }
+      if (!existsSync(join(root, 'public', src))) errors.push(`public/site.webmanifest icon file is missing: public/${src}`)
+    }
+  }
+}
+
+const figureRequirements = [
+  ['viewBox="0 0 108 108"', 'the 108x108 viewport'],
+  ['#123B2E', 'the pine ink stroke'],
+  ['M11.007 5', 'the head path'],
+  ['M4 17l5 1', 'the rear leg path'],
+  ['M15 21v-4l-4 -3l1 -6', 'the front leg and torso path'],
+  ['M7 12v-3l5 -1l3 3l3 1', 'the body path'],
+]
+for (const file of ['src/assets/walk-mark.svg', 'public/favicon.svg']) {
+  if (!existsSync(join(root, file))) continue
+  const svg = read(file)
+  if (!/fill=["']#fff(?:fff)?["']/i.test(svg)) errors.push(`${file} must use a white app tile background`)
+  for (const [needle, label] of figureRequirements) {
+    if (!svg.includes(needle)) errors.push(`${file} is missing ${label}`)
+  }
+  if (/#5CE0CE/i.test(svg)) errors.push(`${file} still uses the old placeholder icon color`)
+}
+
+for (const file of ['src/components/SiteHeader.vue', 'src/components/SiteFooter.vue']) {
+  if (!existsSync(join(root, file))) continue
+  const content = read(file)
+  if (/\bActivity\b/.test(content)) errors.push(`${file} must not use the generic Activity icon`)
+  const usesWalkMark = /walk-mark\.svg/.test(content) || (content.includes('#123B2E') && content.includes('M11.007 5'))
+  if (!usesWalkMark) errors.push(`${file} must render the local Walk icon asset`)
+  if (!/aria-label="Walk, back to top"/.test(content)) errors.push(`${file} brand link must have an accessible Walk label`)
+  if (!/<span>\s*Walk\s*<\/span>/.test(content)) errors.push(`${file} must show the Walk brand name`)
+}
+
+const pngExpectations = [
+  ['public/icon-192.png', 192, 192],
+  ['public/icon-512.png', 512, 512],
+  ['public/apple-touch-icon.png', 180, 180],
+  ['public/og.png', 1200, 630],
+]
+for (const [file, width, height] of pngExpectations) {
+  if (!existsSync(join(root, file))) continue
+  const size = pngSize(file)
+  if (!size) errors.push(`${file} is not a valid PNG`)
+  else if (size.width !== width || size.height !== height) {
+    errors.push(`${file} must be ${width}x${height}, found ${size.width}x${size.height}`)
+  }
+}
+
 function headingErrors(file, content) {
   const problems = []
   const headingPattern = /<h([1-6])\b[^>]*>([\s\S]*?)<\/h\1>/gi
@@ -223,5 +433,49 @@ const build = spawnSync(npm, ['run', 'build'], { cwd: root, stdio: 'inherit' })
 if (build.status !== 0) {
   console.error('verify: build failed.')
   process.exit(build.status ?? 1)
+}
+const distProblems = []
+const distIndexPath = join(root, 'dist/index.html')
+const distManifestPath = join(root, 'dist/site.webmanifest')
+if (!existsSync(distIndexPath)) {
+  distProblems.push('dist/index.html is missing after build')
+} else {
+  const distHtml = readFileSync(distIndexPath, 'utf8')
+  for (const asset of ['favicon.svg', 'icon-192.png', 'apple-touch-icon.png', 'site.webmanifest']) {
+    if (!distHtml.includes(`href="${sitePath}${asset}"`)) {
+      distProblems.push(`dist/index.html must resolve ${asset} under ${sitePath}`)
+    }
+  }
+  for (const match of distHtml.matchAll(/\b(?:src|href)="(\/[^"]*)"/g)) {
+    if (!match[1].startsWith(sitePath)) {
+      distProblems.push(`dist/index.html asset path does not use base ${sitePath}: ${match[1]}`)
+    }
+  }
+}
+for (const asset of ['favicon.svg', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'og.png', 'site.webmanifest']) {
+  if (!existsSync(join(root, 'dist', asset))) distProblems.push(`dist/${asset} is missing after build`)
+}
+if (existsSync(distManifestPath)) {
+  try {
+    const distManifest = JSON.parse(readFileSync(distManifestPath, 'utf8'))
+    const icons = Array.isArray(distManifest.icons) ? distManifest.icons : []
+    for (const icon of icons) {
+      const src = icon.src ?? ''
+      if (!src || /^(?:[a-z]+:)?\/\//i.test(src) || src.startsWith('/') || src.includes('..')) {
+        distProblems.push(`dist/site.webmanifest icon src must stay relative: ${src || '(empty)'}`)
+        continue
+      }
+      if (!existsSync(join(root, 'dist', src))) distProblems.push(`dist/${src} from the manifest is missing after build`)
+    }
+  } catch (error) {
+    distProblems.push(`dist/site.webmanifest is not valid JSON: ${error.message}`)
+  }
+} else {
+  distProblems.push('dist/site.webmanifest is missing after build')
+}
+if (distProblems.length) {
+  console.error(`verify: ${distProblems.length} built output issue(s) found`)
+  for (const problem of distProblems) console.error(`- ${problem}`)
+  process.exit(1)
 }
 console.log('verify: build passed.')
