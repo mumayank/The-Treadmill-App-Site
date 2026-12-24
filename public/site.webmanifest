@@ -1,0 +1,15 @@
+{
+  "name": "Tread Control",
+  "short_name": "Tread Control",
+  "theme_color": "#f7f3eb",
+  "background_color": "#f7f3eb",
+  "display": "standalone",
+  "start_url": "/The-Treadmill-App-Site/",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

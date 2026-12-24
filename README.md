@@ -1,11 +1,11 @@
 # Tread Control site
 
-Showcase site for Tread Control, an Android companion for Bluetooth treadmills.
+Showcase site for Tread Control, an Android app for Bluetooth treadmills.
 
 - Live site: https://mumayank.github.io/The-Treadmill-App-Site/
-- Stack: Vue 3, Vite, Bootstrap 5.3, GSAP, Lucide, local Fontsource typefaces
-- Hosting: GitHub Pages from GitHub Actions on every push to `main`
-- Future APK location: `apk/tread-control.apk` in this repository (the download call to action says "coming soon" until it exists)
+- Stack: Vue 3, Vite, Bootstrap, local Fontsource fonts
+- APK (coming soon): `apk/tread-control.apk`
+- Deploys to GitHub Pages on every push to `main`
 
 ## Local development
 
@@ -13,8 +13,15 @@ Showcase site for Tread Control, an Android companion for Bluetooth treadmills.
 npm install
 npm run dev
 npm run build
+npm run verify
 ```
 
-## Media
+## Hooks
 
-All screenshots and recordings use the real app running with synthetic demo sessions. No personal data is used. The Android app source stays in the private app repository.
+```bash
+git config core.hooksPath .githooks
+```
+
+## Demo data
+
+Screenshots and demos use fake sessions. No personal data is used.
