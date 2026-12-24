@@ -1,6 +1,6 @@
 # Media assets
 
-Real Tread Control screens rendered on an Android emulator with synthetic data.
+Real Walk screens rendered on an Android emulator with synthetic data.
 
 All files sit under `public/media/`. The manifest is `public/media/manifest.json`. Paths there are relative to `public/`.
 
@@ -20,7 +20,7 @@ Base light and dark are the `dashboard-*` files. The manifest `themes` array map
 
 ## What is real
 
-- Real Tread Control screens and real app theme palettes.
+- Real Walk screens and real app theme palettes.
 - Real app fonts, icons, and artwork.
 - Real Android emulator rendering at 1080x2400 class layout.
 - Real session timer behavior from the latest app: continuous seconds wheel and tap-to-toggle between Descending and Ascending orders.

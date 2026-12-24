@@ -190,7 +190,7 @@ const themeShots = {
                     <ShowcaseVideo
                       :src="media.clip"
                       :poster="media.poster"
-                      label="Walk dashboard clip, timer counting down toward one hour"
+                      label="Walk dashboard clip, rolling timer countdown. Tap the timer to switch to elapsed time and back."
                       :threshold="0.4"
                     />
                   </DeviceFrame>
