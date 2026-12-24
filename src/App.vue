@@ -1,18 +1,15 @@
 <script setup>
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import {
-  Bluetooth,
-  Check,
-  Download,
-  Gauge,
-  Pause,
-  ShieldCheck,
-  SlidersHorizontal,
-} from 'lucide-vue-next'
-import SiteHeader from './components/SiteHeader.vue'
-import HeroStage from './components/HeroStage.vue'
-import MediaFrame from './components/MediaFrame.vue'
+import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { Bluetooth, Download } from 'lucide-vue-next'
+import DeviceFrame from './components/DeviceFrame.vue'
+import HistoryShowcase from './components/HistoryShowcase.vue'
+import PrivacySection from './components/PrivacySection.vue'
+import ShowcaseVideo from './components/ShowcaseVideo.vue'
 import SiteFooter from './components/SiteFooter.vue'
+import SiteHeader from './components/SiteHeader.vue'
+import ThemeRail from './components/ThemeRail.vue'
+import WhyStrip from './components/WhyStrip.vue'
+import ZoomCrop from './components/ZoomCrop.vue'
 
 const STORAGE_KEY = 'tread-control-theme'
 const THEME_COLORS = { light: '#f6f2ea', dark: '#0b1119' }
@@ -70,47 +67,67 @@ onBeforeUnmount(() => {
   colorSchemeQuery?.removeEventListener?.('change', handleSystemChange)
 })
 
-const palettes = [
-  { name: 'Base', light: '#0B7A6C', dark: '#5CE0CE' },
-  { name: 'Editorial', light: '#A3291B', dark: '#D94B31' },
-  { name: 'Swiss', light: '#E30613', dark: '#E30613' },
-  { name: 'Brutalist', light: '#FF2E93', dark: '#D9FF3F' },
-  { name: 'Calm', light: '#5D9C83', dark: '#9AD8BC' },
-  { name: 'Cluster', light: '#0B6B3A', dark: '#3DFF8F' },
-  { name: 'Retro', light: '#BF4C16', dark: '#EA8A3E' },
-  { name: 'Luxury', light: '#8A7350', dark: '#C2AD86' },
-  { name: 'Playful', light: '#00A57C', dark: '#7CF5C9' },
-  { name: 'Dashboard', light: '#1F63F0', dark: '#4D8DFF' },
-  { name: 'HUD', light: '#067A99', dark: '#37E9FF' },
-]
-
-const activeIndex = ref(palettes.findIndex((palette) => palette.name === 'Dashboard'))
-const activePalette = computed(() => palettes[activeIndex.value] || palettes[0])
-
-const features = [
-  {
-    icon: Gauge,
-    title: 'Glanceable dashboard',
-    copy: 'Time, speed, incline, steps. All oversized.',
+// Paths are relative to the built site root so the Vite base prefix works.
+const media = {
+  clip: 'media/dashboard-clip.mp4',
+  poster: 'media/dashboard-poster.webp',
+  dashboardLight: 'media/dashboard-light.webp',
+  dashboardDark: 'media/dashboard-dark.webp',
+  pausedDark: 'media/dashboard-paused-dark.webp',
+  historyLight: 'media/history-light.webp',
+  historyDark: 'media/history-dark.webp',
+  summaryLight: 'media/summary-light.webp',
+  summaryDark: 'media/summary-dark.webp',
+  backdrops: {
+    hero: 'media/backdrops/hero-sunrise-runners.webp',
+    live: 'media/backdrops/walk-motion-steps.webp',
+    download: 'media/backdrops/shoes-lacing-closeup.webp',
   },
-  {
-    icon: SlidersHorizontal,
-    title: 'One-tap control',
-    copy: 'Nudge speed or incline. Skip the console.',
-  },
-  {
-    icon: Pause,
-    title: 'Pause anywhere',
-    copy: 'Floating pause stays close in other apps.',
-  },
-]
+}
 
-const privacyPoints = [
-  'Local runs',
-  'No account, ads, or tracking',
-  'Bluetooth only for your treadmill',
-  'Internet only for updates',
-]
+const themeShots = {
+  Base: { light: 'media/dashboard-light.webp', dark: 'media/dashboard-dark.webp' },
+  Editorial: {
+    light: 'media/themes/theme-01-editorial-light.webp',
+    dark: 'media/themes/theme-01-editorial-dark.webp',
+  },
+  Swiss: {
+    light: 'media/themes/theme-02-swiss-light.webp',
+    dark: 'media/themes/theme-02-swiss-dark.webp',
+  },
+  Brutalist: {
+    light: 'media/themes/theme-03-brutalist-light.webp',
+    dark: 'media/themes/theme-03-brutalist-dark.webp',
+  },
+  Calm: {
+    light: 'media/themes/theme-04-calm-light.webp',
+    dark: 'media/themes/theme-04-calm-dark.webp',
+  },
+  Cluster: {
+    light: 'media/themes/theme-05-cluster-light.webp',
+    dark: 'media/themes/theme-05-cluster-dark.webp',
+  },
+  Retro: {
+    light: 'media/themes/theme-06-retro-light.webp',
+    dark: 'media/themes/theme-06-retro-dark.webp',
+  },
+  Luxury: {
+    light: 'media/themes/theme-07-luxury-light.webp',
+    dark: 'media/themes/theme-07-luxury-dark.webp',
+  },
+  Playful: {
+    light: 'media/themes/theme-08-playful-light.webp',
+    dark: 'media/themes/theme-08-playful-dark.webp',
+  },
+  Dashboard: {
+    light: 'media/themes/theme-09-dashboard-light.webp',
+    dark: 'media/themes/theme-09-dashboard-dark.webp',
+  },
+  HUD: {
+    light: 'media/themes/theme-10-hud-light.webp',
+    dark: 'media/themes/theme-10-hud-dark.webp',
+  },
+}
 </script>
 
 <template>
@@ -126,7 +143,7 @@ const privacyPoints = [
           <span class="photo-tint"></span>
           <img
             class="photo-img"
-            src="/media/backdrops/hero-sunrise-runners.webp"
+            :src="media.backdrops.hero"
             alt=""
             width="1920"
             height="1280"
@@ -159,7 +176,21 @@ const privacyPoints = [
             </div>
 
             <div class="col-lg-5">
-              <HeroStage />
+              <div class="hero-stage">
+                <span class="stage-ring" aria-hidden="true"></span>
+                <span class="stage-glow" aria-hidden="true"></span>
+                <span class="stage-note" aria-hidden="true">11 themes inside</span>
+                <div class="hero-device">
+                  <DeviceFrame aspect="9 / 20" label="Tread Control live dashboard clip">
+                    <ShowcaseVideo
+                      :src="media.clip"
+                      :poster="media.poster"
+                      label="Live dashboard clip, timer ticking from 42:01 to 42:11"
+                      :threshold="0.4"
+                    />
+                  </DeviceFrame>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -174,18 +205,38 @@ const privacyPoints = [
             <p class="section-sub">Glance, tap, keep going.</p>
           </div>
 
-          <div class="row g-4">
-            <div v-for="(feature, index) in features" :key="feature.title" class="col-md-4">
-              <article class="feature-card">
-                <div class="feature-top">
-                  <span class="feature-icon" aria-hidden="true">
-                    <component :is="feature.icon" :size="21" :stroke-width="2" />
-                  </span>
-                  <span class="feature-index" aria-hidden="true">0{{ index + 1 }}</span>
-                </div>
-                <h3>{{ feature.title }}</h3>
-                <p>{{ feature.copy }}</p>
-              </article>
+          <WhyStrip label="Why Tread Control" />
+
+          <div class="row g-4 zoom-pair">
+            <div class="col-md-6">
+              <figure class="zoom-card">
+                <ZoomCrop
+                  class="zoom-crop-card"
+                  :src="media.dashboardLight"
+                  alt="Speed and incline controls closeup"
+                  :focus-x="0.5"
+                  :focus-y="0.725"
+                  :zoom="1.9"
+                  ratio="4 / 3"
+                  reveal
+                />
+                <figcaption>Speed and incline</figcaption>
+              </figure>
+            </div>
+            <div class="col-md-6">
+              <figure class="zoom-card">
+                <ZoomCrop
+                  class="zoom-crop-card"
+                  :src="media.dashboardDark"
+                  alt="Pause button closeup"
+                  :focus-x="0.59"
+                  :focus-y="0.85"
+                  :zoom="1.6"
+                  ratio="4 / 3"
+                  reveal
+                />
+                <figcaption>One-tap pause</figcaption>
+              </figure>
             </div>
           </div>
         </div>
@@ -197,7 +248,7 @@ const privacyPoints = [
           <span class="photo-tint"></span>
           <img
             class="photo-img"
-            src="/media/backdrops/walk-motion-steps.webp"
+            :src="media.backdrops.live"
             alt=""
             width="1800"
             height="1200"
@@ -211,46 +262,34 @@ const privacyPoints = [
         <div class="container">
           <div class="live-panel">
             <div class="row align-items-center g-4 g-lg-5">
-              <div class="col-lg-5">
+              <div class="col-lg-6">
                 <p class="eyebrow eyebrow-on-deep">Away from the app</p>
                 <h2 id="live-title">Pause follows you.</h2>
                 <p class="live-sub">Switch apps. Pause without switching back.</p>
                 <div class="live-tags" aria-label="Pause controls">
-                  <span>Notification control</span>
-                  <span>Floating pause</span>
+                  <span>Paused state</span>
+                  <span>Tap to resume</span>
                 </div>
               </div>
 
-              <div class="col-lg-7">
-                <MediaFrame ratio="16 / 10">
-                  <div
-                    class="live-fallback"
-                    role="img"
-                    aria-label="Illustration of the pause control outside the app"
-                  >
-                    <span class="live-fallback-grid" aria-hidden="true"></span>
-
-                    <div class="notif-card" aria-hidden="true">
-                      <div class="notif-head">
-                        <span class="notif-dot"></span>
-                        <span>Tread Control</span>
-                        <span class="notif-meta">now</span>
-                      </div>
-                      <div class="notif-body">
-                        <div>
-                          <span class="notif-label">Speed</span>
-                          <strong>5.4 <small>km/h</small></strong>
-                        </div>
-                        <span class="notif-pause"><Pause :size="20" /></span>
-                      </div>
-                    </div>
-
-                    <span class="float-pause" aria-hidden="true">
-                      <Pause :size="14" :stroke-width="2.4" />
-                      Pause
-                    </span>
+              <div class="col-lg-6">
+                <div class="live-stage">
+                  <span class="stage-ring" aria-hidden="true"></span>
+                  <span class="stage-glow" aria-hidden="true"></span>
+                  <div class="live-device">
+                    <DeviceFrame aspect="9 / 20" label="Paused dashboard in dark mode">
+                      <img
+                        class="device-shot"
+                        :src="media.pausedDark"
+                        alt="Paused dashboard showing 42:00 and 812 steps"
+                        width="1080"
+                        height="2400"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </DeviceFrame>
                   </div>
-                </MediaFrame>
+                </div>
               </div>
             </div>
           </div>
@@ -266,70 +305,74 @@ const privacyPoints = [
             <p class="section-sub">Tap a palette to preview both modes.</p>
           </div>
 
-          <div class="row g-4 g-lg-5 align-items-stretch">
-            <div class="col-lg-5">
-              <div
-                class="theme-preview"
-                :style="{ '--p-light': activePalette.light, '--p-dark': activePalette.dark }"
-              >
-                <div class="theme-preview-head">
-                  <span class="label-mono">Preview</span>
-                  <span class="theme-preview-name" aria-live="polite">{{ activePalette.name }}</span>
-                </div>
+          <ThemeRail
+            :shots="themeShots"
+            initial="Base"
+            heading="Pick a look."
+            line="Tap a palette to preview both modes."
+          />
+        </div>
+      </section>
 
-                <div class="mode-card is-light">
-                  <div class="mode-card-top">
-                    <span>Light</span>
-                    <span class="mode-dot" :style="{ background: activePalette.light }"></span>
-                  </div>
-                  <div class="mode-body">
-                    <span class="mode-caption">Speed</span>
-                    <div class="mode-value">5.4<small>km/h</small></div>
-                    <div class="mode-track">
-                      <span :style="{ width: '72%', background: activePalette.light }"></span>
-                    </div>
-                    <span class="mode-hex">{{ activePalette.light }}</span>
-                  </div>
-                </div>
+      <!-- History and summary -->
+      <section id="history" class="section section-history" aria-labelledby="history-title">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">History and summary</p>
+            <h2 id="history-title">Walks worth keeping.</h2>
+            <p class="section-sub">Every session saved on your phone.</p>
+          </div>
 
-                <div class="mode-card is-dark">
-                  <div class="mode-card-top">
-                    <span>Dark</span>
-                    <span class="mode-dot" :style="{ background: activePalette.dark }"></span>
-                  </div>
-                  <div class="mode-body">
-                    <span class="mode-caption">Speed</span>
-                    <div class="mode-value">5.4<small>km/h</small></div>
-                    <div class="mode-track">
-                      <span :style="{ width: '72%', background: activePalette.dark }"></span>
-                    </div>
-                    <span class="mode-hex">{{ activePalette.dark }}</span>
-                  </div>
-                </div>
-              </div>
+          <div class="row g-4 g-lg-5 align-items-start">
+            <div class="col-lg-6">
+              <HistoryShowcase
+                :light-image="media.historyLight"
+                :dark-image="media.historyDark"
+                light-alt="Tread Control workout history in light mode"
+                dark-alt="Tread Control workout history in dark mode"
+                light-label="History light"
+                dark-label="History dark"
+                heading="All walks, one view."
+                line="Calendars, totals, and past sessions."
+              />
             </div>
 
-            <div class="col-lg-7">
-              <div class="theme-grid" role="group" aria-label="Theme palettes">
-                <button
-                  v-for="(palette, index) in palettes"
-                  :key="palette.name"
-                  type="button"
-                  class="theme-chip"
-                  :aria-pressed="activeIndex === index"
-                  @click="activeIndex = index"
-                >
-                  <span class="theme-pair" aria-hidden="true">
-                    <span :style="{ background: palette.light }"></span>
-                    <span :style="{ background: palette.dark }"></span>
-                  </span>
-                  <span class="theme-chip-foot">
-                    <span class="theme-name">{{ palette.name }}</span>
-                    <span class="theme-check" aria-hidden="true">
-                      <Check :size="12" :stroke-width="3" />
-                    </span>
-                  </span>
-                </button>
+            <div class="col-lg-6">
+              <div class="summary-block">
+                <p class="eyebrow">Summary</p>
+                <h3 class="summary-title">Share the win.</h3>
+                <p class="summary-line">A clean recap of every walk.</p>
+
+                <div class="summary-devices">
+                  <figure class="summary-device">
+                    <DeviceFrame tone="light" aspect="9 / 20" label="Walk summary in light mode">
+                      <img
+                        class="device-shot"
+                        :src="media.summaryLight"
+                        alt="Workout summary in light mode with 42:00 and 5,120 steps"
+                        width="1080"
+                        height="2400"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </DeviceFrame>
+                    <figcaption><span class="cap-index" aria-hidden="true">01</span> Light</figcaption>
+                  </figure>
+                  <figure class="summary-device">
+                    <DeviceFrame tone="dark" aspect="9 / 20" label="Walk summary in dark mode">
+                      <img
+                        class="device-shot"
+                        :src="media.summaryDark"
+                        alt="Workout summary in dark mode with 42:00 and 5,120 steps"
+                        width="1080"
+                        height="2400"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </DeviceFrame>
+                    <figcaption><span class="cap-index" aria-hidden="true">02</span> Dark</figcaption>
+                  </figure>
+                </div>
               </div>
             </div>
           </div>
@@ -342,42 +385,10 @@ const privacyPoints = [
           <div class="section-head">
             <p class="eyebrow">Privacy</p>
             <h2 id="privacy-title">Quiet by default.</h2>
-            <p class="section-sub">Local runs. No account, no ads, no tracking.</p>
+            <p class="section-sub">Built to stay on your phone.</p>
           </div>
 
-          <div class="spec-card">
-            <div class="spec-grid">
-              <div class="spec-col">
-                <p class="spec-label">
-                  <Bluetooth :size="16" aria-hidden="true" />
-                  Compatibility
-                </p>
-                <p class="compat-statement">
-                  Works with treadmills that speak FTMS, WiLink, or KingSmith.
-                </p>
-                <ul class="spec-tags" aria-label="Supported protocols">
-                  <li>FTMS</li>
-                  <li>WiLink</li>
-                  <li>KingSmith</li>
-                </ul>
-              </div>
-
-              <div class="spec-col">
-                <p class="spec-label">
-                  <ShieldCheck :size="16" aria-hidden="true" />
-                  Privacy
-                </p>
-                <ul class="privacy-list">
-                  <li v-for="point in privacyPoints" :key="point" class="privacy-row">
-                    <span class="privacy-check" aria-hidden="true">
-                      <Check :size="13" :stroke-width="3" />
-                    </span>
-                    <span>{{ point }}</span>
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </div>
+          <PrivacySection eyebrow="Private by default" heading="Your walks stay yours." />
         </div>
       </section>
 
@@ -389,7 +400,7 @@ const privacyPoints = [
               <span class="photo-tint"></span>
               <img
                 class="photo-img"
-                src="/media/backdrops/shoes-lacing-closeup.webp"
+                :src="media.backdrops.download"
                 alt=""
                 width="1600"
                 height="1066"
