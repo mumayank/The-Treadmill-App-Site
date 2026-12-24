@@ -23,10 +23,6 @@ const facts = [
       <div class="privacy-intro">
         <p class="kicker">{{ eyebrow }}</p>
         <h3 :id="titleId" class="title">{{ heading }}</h3>
-        <p class="compat">
-          <Bluetooth :size="15" aria-hidden="true" />
-          <span>Works with treadmills that speak FTMS, WiLink, or KingSmith.</span>
-        </p>
       </div>
 
       <ul class="facts">
@@ -35,6 +31,12 @@ const facts = [
             <component :is="fact.icon" :size="18" :stroke-width="1.9" />
           </span>
           <span class="fact-text">{{ fact.text }}</span>
+        </li>
+        <li class="fact-compat">
+          <span class="fact-icon" aria-hidden="true">
+            <Bluetooth :size="18" :stroke-width="1.9" />
+          </span>
+          <span class="fact-note">Works with treadmills that speak FTMS, WiLink, or KingSmith.</span>
         </li>
       </ul>
     </div>
@@ -70,6 +72,9 @@ const facts = [
 }
 
 .privacy-intro {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   padding-right: clamp(0px, 2vw, 24px);
   border-right: 1px solid var(--pr-line);
 }
@@ -92,22 +97,6 @@ const facts = [
   font-weight: 700;
   letter-spacing: -0.04em;
   line-height: 1.02;
-}
-
-.compat {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  margin: 16px 0 0;
-  color: var(--pr-muted);
-  font-size: 0.82rem;
-  line-height: 1.45;
-}
-
-.compat svg {
-  flex: 0 0 auto;
-  margin-top: 2px;
-  color: var(--pr-accent);
 }
 
 .facts {
@@ -156,6 +145,12 @@ const facts = [
   color: var(--pr-ink-soft);
   font-size: 0.95rem;
   line-height: 1.4;
+}
+
+.fact-note {
+  color: var(--pr-muted);
+  font-size: 0.82rem;
+  line-height: 1.45;
 }
 
 @media (max-width: 767.98px) {
