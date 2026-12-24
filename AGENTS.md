@@ -12,7 +12,7 @@
 ## Copy source
 
 - Canonical rules and target lines live in `docs/copy.md`. There is no separate copy data module.
-- Rendered page copy lives in `src/App.vue`, owned by worker/build-ui. This branch does not edit or wire it. Heading limits apply as soon as that rewrite lands.
+- Rendered page copy lives in `src/App.vue`, owned by worker/build-ui, and implements the short headline, label and supporting line limits. The same limits apply to every section component under `src/components/`.
 
 ## Build and assets
 

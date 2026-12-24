@@ -161,7 +161,7 @@ watch(
           <span :style="{ backgroundColor: selected.dark }"></span>
         </div>
         <div class="pair-meta">
-          <h4 class="pair-name">{{ selected.name }}</h4>
+          <h3 class="pair-name">{{ selected.name }}</h3>
           <dl class="pair-values">
             <div>
               <dt>Light</dt>

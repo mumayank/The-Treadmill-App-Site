@@ -9,7 +9,7 @@ const reasons = [
   {
     icon: LayoutDashboard,
     title: 'One uncluttered dashboard',
-    line: 'Time, speed, incline, steps, and distance at a glance.',
+    line: 'Time, speed, incline, steps at a glance.',
     tone: 'accent',
   },
   {

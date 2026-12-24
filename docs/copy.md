@@ -17,16 +17,16 @@ Tread Control talks like a friend who made a treadmill app. Short, warm, plain w
 
 ## Where copy lives
 
-- Rendered page copy is in `src/App.vue`, owned by worker/build-ui. This branch does not edit it, so the rendered page still shows the longer legacy lines until that work lands.
+- Rendered page copy is in `src/App.vue` and implements these limits: short headlines, one supporting line per section, and short labels. Section components under `src/components/` follow the same limits.
 - Head metadata copy lives in `index.html`: title "Tread Control | Your treadmill, on your phone" and description "Your treadmill, on your phone. Speed, incline and steps on Android."
 - The social card `public/og.png` carries the headline, tagline, exact compatibility line and CTA "Android APK, coming soon".
-- There is no separate copy data module. Rules here are canonical. `scripts/verify.mjs` enforces what static checks can cover: heading limits on static markup and heading strings, the exact compatibility line, banned wording, dashes and remote assets. It skips heading checks only while the untouched legacy `src/App.vue` hash is present.
+- There is no separate copy data module. Rules here are canonical. `scripts/verify.mjs` enforces what static checks can cover: heading limits on static markup and heading strings in `.vue` files, the exact compatibility line, banned wording, dashes and remote assets.
 
-## What this branch changed
+## What is in place
 
-- Shortened `index.html` title, description and metadata.
-- Added canonical link, Open Graph and Twitter tags with absolute URLs, light and dark theme colors, manifest and robots.txt.
-- Replaced the SVG social card with a local 1200x630 PNG at `public/og.png`.
-- Narrowed DM Mono and Caveat imports to latin subsets. Bricolage Grotesque and Instrument Sans variable packages ship no latin-only stylesheet, so their full imports stay.
-- Added `scripts/verify.mjs`, `npm run verify`, the pre-commit hook and a CI verify step.
-- Rendered `src/App.vue` copy and its layout were not edited here.
+- `index.html` uses the short title, description and metadata.
+- Canonical link, Open Graph and Twitter tags, light and dark theme colors, manifest and `robots.txt` are set.
+- The social card is a local 1200x630 PNG at `public/og.png`.
+- DM Mono and Caveat imports are narrowed to latin subsets. Bricolage Grotesque and Instrument Sans variable packages ship no latin-only stylesheet, so their full imports stay.
+- `scripts/verify.mjs`, `npm run verify`, the pre-commit hook and the CI verify step gate every commit.
+- The rendered page in `src/App.vue` uses the lean copy limits above, including the exact compatibility line and the disabled "Android APK, coming soon" call to action.
