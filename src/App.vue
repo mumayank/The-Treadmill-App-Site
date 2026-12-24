@@ -7,7 +7,7 @@ import PrivacySection from './components/PrivacySection.vue'
 import ShowcaseVideo from './components/ShowcaseVideo.vue'
 import SiteFooter from './components/SiteFooter.vue'
 import SiteHeader from './components/SiteHeader.vue'
-import ThemeRail from './components/ThemeRail.vue'
+import ThemeCarousel from './components/ThemeCarousel.vue'
 import WhyStrip from './components/WhyStrip.vue'
 import ZoomCrop from './components/ZoomCrop.vue'
 
@@ -201,6 +201,71 @@ const themeShots = {
         </div>
       </section>
 
+      <!-- History and summary -->
+      <section id="history" class="section section-history" aria-labelledby="history-title">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">History and summary</p>
+            <h2 id="history-title">Walks worth keeping.</h2>
+            <p class="section-sub">Every session saved on your phone.</p>
+          </div>
+
+          <div class="row g-4 g-lg-5 align-items-start">
+            <div class="col-lg-6">
+              <HistoryShowcase
+                :light-image="media.historyLight"
+                :dark-image="media.historyDark"
+                light-alt="Tread Control workout history in light mode"
+                dark-alt="Tread Control workout history in dark mode"
+                light-label="History light"
+                dark-label="History dark"
+                heading="All walks, one view."
+                line="Calendars, totals, and past sessions."
+              />
+            </div>
+
+            <div class="col-lg-6">
+              <div class="summary-block">
+                <p class="eyebrow">Summary</p>
+                <h3 class="summary-title">Share the win.</h3>
+                <p class="summary-line">A clean recap of every walk.</p>
+
+                <div class="summary-devices">
+                  <figure class="summary-device">
+                    <DeviceFrame tone="light" aspect="9 / 20" label="Walk summary in light mode">
+                      <img
+                        class="device-shot"
+                        :src="media.summaryLight"
+                        alt="Workout summary in light mode with 42:00 and 5,120 steps"
+                        width="1080"
+                        height="2400"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </DeviceFrame>
+                    <figcaption><span class="cap-index" aria-hidden="true">01</span> Light</figcaption>
+                  </figure>
+                  <figure class="summary-device">
+                    <DeviceFrame tone="dark" aspect="9 / 20" label="Walk summary in dark mode">
+                      <img
+                        class="device-shot"
+                        :src="media.summaryDark"
+                        alt="Workout summary in dark mode with 42:00 and 5,120 steps"
+                        width="1080"
+                        height="2400"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </DeviceFrame>
+                    <figcaption><span class="cap-index" aria-hidden="true">02</span> Dark</figcaption>
+                  </figure>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- Features -->
       <section id="features" class="section section-features" aria-labelledby="features-title">
         <div class="container">
@@ -210,7 +275,7 @@ const themeShots = {
             <p class="section-sub">Glance, tap, keep going.</p>
           </div>
 
-          <WhyStrip label="Why Tread Control" />
+          <WhyStrip label="Why Walk" />
 
           <div class="row g-4 zoom-pair">
             <div class="col-md-6">
@@ -307,80 +372,10 @@ const themeShots = {
           <div class="section-head">
             <p class="eyebrow">Themes</p>
             <h2 id="themes-title">Eleven palettes. Light or dark.</h2>
-            <p class="section-sub">Tap a palette to preview both modes.</p>
+            <p class="section-sub">Every theme, light and dark.</p>
           </div>
 
-          <ThemeRail
-            :shots="themeShots"
-            initial="Base"
-            heading="Pick a look."
-            line="Tap a palette to preview both modes."
-          />
-        </div>
-      </section>
-
-      <!-- History and summary -->
-      <section id="history" class="section section-history" aria-labelledby="history-title">
-        <div class="container">
-          <div class="section-head">
-            <p class="eyebrow">History and summary</p>
-            <h2 id="history-title">Walks worth keeping.</h2>
-            <p class="section-sub">Every session saved on your phone.</p>
-          </div>
-
-          <div class="row g-4 g-lg-5 align-items-start">
-            <div class="col-lg-6">
-              <HistoryShowcase
-                :light-image="media.historyLight"
-                :dark-image="media.historyDark"
-                light-alt="Tread Control workout history in light mode"
-                dark-alt="Tread Control workout history in dark mode"
-                light-label="History light"
-                dark-label="History dark"
-                heading="All walks, one view."
-                line="Calendars, totals, and past sessions."
-              />
-            </div>
-
-            <div class="col-lg-6">
-              <div class="summary-block">
-                <p class="eyebrow">Summary</p>
-                <h3 class="summary-title">Share the win.</h3>
-                <p class="summary-line">A clean recap of every walk.</p>
-
-                <div class="summary-devices">
-                  <figure class="summary-device">
-                    <DeviceFrame tone="light" aspect="9 / 20" label="Walk summary in light mode">
-                      <img
-                        class="device-shot"
-                        :src="media.summaryLight"
-                        alt="Workout summary in light mode with 42:00 and 5,120 steps"
-                        width="1080"
-                        height="2400"
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    </DeviceFrame>
-                    <figcaption><span class="cap-index" aria-hidden="true">01</span> Light</figcaption>
-                  </figure>
-                  <figure class="summary-device">
-                    <DeviceFrame tone="dark" aspect="9 / 20" label="Walk summary in dark mode">
-                      <img
-                        class="device-shot"
-                        :src="media.summaryDark"
-                        alt="Workout summary in dark mode with 42:00 and 5,120 steps"
-                        width="1080"
-                        height="2400"
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    </DeviceFrame>
-                    <figcaption><span class="cap-index" aria-hidden="true">02</span> Dark</figcaption>
-                  </figure>
-                </div>
-              </div>
-            </div>
-          </div>
+          <ThemeCarousel :shots="themeShots" />
         </div>
       </section>
 
