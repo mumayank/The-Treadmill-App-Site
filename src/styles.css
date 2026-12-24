@@ -27,6 +27,7 @@
   --on-deep-line: rgba(255, 255, 255, 0.12);
   --scrim-strong: rgba(246, 242, 234, 0.92);
   --scrim-mid: rgba(246, 242, 234, 0.55);
+  --download-scrim-strong: rgba(255, 253, 248, 0.96);
   --glow-surface: rgba(255, 253, 248, 0.92);
   --glow-accent: rgba(31, 99, 240, 0.26);
   --photo-tint-hero: linear-gradient(135deg, #f6f2ea 0%, #e2ecfb 46%, #f6f2ea 100%);
@@ -63,6 +64,7 @@
   --on-deep-line: rgba(255, 255, 255, 0.1);
   --scrim-strong: rgba(11, 17, 25, 0.92);
   --scrim-mid: rgba(11, 17, 25, 0.55);
+  --download-scrim-strong: rgba(11, 17, 25, 0.95);
   --glow-surface: rgba(19, 28, 41, 0.92);
   --glow-accent: rgba(77, 141, 255, 0.34);
   --photo-tint-hero: linear-gradient(135deg, #0b1119 0%, #172a47 46%, #0b1119 100%);
@@ -456,16 +458,19 @@ button {
 
 .download-photo .photo-scrim {
   background: radial-gradient(
-    ellipse 82% 96% at 50% 50%,
-    var(--scrim-strong),
-    var(--scrim-mid) 58%,
-    transparent 86%
+    ellipse 88% 102% at 50% 48%,
+    var(--download-scrim-strong) 0%,
+    var(--download-scrim-strong) 34%,
+    var(--scrim-mid) 68%,
+    transparent 92%
   );
 }
 
+/* Diffused glow sits above the photo but below the localized scrim. */
 .glow-download {
   top: 4%;
   left: 22%;
+  z-index: 1;
   width: 56%;
   height: 92%;
   background: var(--glow-accent);
@@ -905,7 +910,7 @@ section.section-privacy .privacy-intro .compat svg {
 .download-sub {
   max-width: 32ch;
   margin: 0 auto 1.7rem;
-  color: var(--muted);
+  color: var(--ink-soft);
   font-size: clamp(1rem, 1.3vw, 1.08rem);
 }
 
@@ -915,7 +920,7 @@ section.section-privacy .privacy-intro .compat svg {
   font-size: 0.66rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--ink-soft);
 }
 
 /* ------------------------------------------------------------------

@@ -1,5 +1,5 @@
 <script setup>
-import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { Bluetooth, Download } from 'lucide-vue-next'
 import DeviceFrame from './components/DeviceFrame.vue'
 import HistoryShowcase from './components/HistoryShowcase.vue'
@@ -30,31 +30,36 @@ function preferredTheme() {
 
 function applyTheme(value) {
   document.documentElement.setAttribute('data-bs-theme', value)
-  const meta = document.querySelector('meta[name="theme-color"]')
-  if (meta) meta.setAttribute('content', THEME_COLORS[value])
+  document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => {
+    meta.setAttribute('content', THEME_COLORS[value])
+  })
 }
 
 const theme = ref(readStoredTheme() ?? preferredTheme())
+let userChosenTheme = readStoredTheme() !== null
 applyTheme(theme.value)
 
-function toggleTheme() {
-  theme.value = theme.value === 'dark' ? 'light' : 'dark'
-}
-
-watch(theme, (value) => {
+function setTheme(value, persist) {
+  theme.value = value
   applyTheme(value)
+  if (!persist) return
+  userChosenTheme = true
   try {
     localStorage.setItem(STORAGE_KEY, value)
   } catch {
     // Storage can be blocked; the theme still applies for this visit.
   }
-})
+}
+
+function toggleTheme() {
+  setTheme(theme.value === 'dark' ? 'light' : 'dark', true)
+}
 
 let colorSchemeQuery = null
 
 function handleSystemChange(event) {
-  if (readStoredTheme() !== null) return
-  theme.value = event.matches ? 'dark' : 'light'
+  if (userChosenTheme || readStoredTheme() !== null) return
+  setTheme(event.matches ? 'dark' : 'light', false)
 }
 
 onMounted(() => {
