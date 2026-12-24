@@ -1,18 +1,74 @@
 <script setup>
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import {
-  Activity,
-  ArrowDownRight,
   Bluetooth,
-  Footprints,
-  History,
-  Layers,
-  MoonStar,
+  Check,
+  Download,
+  Gauge,
   Pause,
   ShieldCheck,
-  Smartphone,
-  Timer,
-  TrendingUp,
+  SlidersHorizontal,
 } from 'lucide-vue-next'
+import SiteHeader from './components/SiteHeader.vue'
+import HeroStage from './components/HeroStage.vue'
+import MediaFrame from './components/MediaFrame.vue'
+import SiteFooter from './components/SiteFooter.vue'
+
+const STORAGE_KEY = 'tread-control-theme'
+const THEME_COLORS = { light: '#f6f2ea', dark: '#0b1119' }
+
+function readStoredTheme() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY)
+    return saved === 'light' || saved === 'dark' ? saved : null
+  } catch {
+    return null
+  }
+}
+
+function preferredTheme() {
+  if (typeof window === 'undefined' || !window.matchMedia) return 'light'
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+}
+
+function applyTheme(value) {
+  document.documentElement.setAttribute('data-bs-theme', value)
+  const meta = document.querySelector('meta[name="theme-color"]')
+  if (meta) meta.setAttribute('content', THEME_COLORS[value])
+}
+
+const theme = ref(readStoredTheme() ?? preferredTheme())
+applyTheme(theme.value)
+
+function toggleTheme() {
+  theme.value = theme.value === 'dark' ? 'light' : 'dark'
+}
+
+watch(theme, (value) => {
+  applyTheme(value)
+  try {
+    localStorage.setItem(STORAGE_KEY, value)
+  } catch {
+    // Storage can be blocked; the theme still applies for this visit.
+  }
+})
+
+let colorSchemeQuery = null
+
+function handleSystemChange(event) {
+  if (readStoredTheme() !== null) return
+  theme.value = event.matches ? 'dark' : 'light'
+}
+
+onMounted(() => {
+  if (!window.matchMedia) return
+  colorSchemeQuery = window.matchMedia('(prefers-color-scheme: dark)')
+  colorSchemeQuery.addEventListener?.('change', handleSystemChange)
+})
+
+onBeforeUnmount(() => {
+  colorSchemeQuery?.removeEventListener?.('change', handleSystemChange)
+})
 
 const palettes = [
   { name: 'Base', light: '#0B7A6C', dark: '#5CE0CE' },
@@ -28,251 +84,335 @@ const palettes = [
   { name: 'HUD', light: '#067A99', dark: '#37E9FF' },
 ]
 
+const activeIndex = ref(palettes.findIndex((palette) => palette.name === 'Dashboard'))
+const activePalette = computed(() => palettes[activeIndex.value] || palettes[0])
+
 const features = [
   {
-    icon: Smartphone,
-    title: 'One big screen',
-    copy: 'Time, speed, incline, steps and distance, set large enough to read while your arms are swinging.',
-    tone: 'teal',
+    icon: Gauge,
+    title: 'Glanceable dashboard',
+    copy: 'Time, speed, incline, steps. All oversized.',
   },
   {
-    icon: TrendingUp,
-    title: 'Quick speed and incline',
-    copy: 'Tap a preset or nudge the value. The treadmill gets the command without a trip to the console.',
-    tone: 'blue',
+    icon: SlidersHorizontal,
+    title: 'One-tap control',
+    copy: 'Nudge speed or incline. Skip the console.',
   },
   {
     icon: Pause,
-    title: 'Pause from anywhere',
-    copy: 'A floating stop control stays close while you are in another app. Your music does not have to go away.',
-    tone: 'pink',
+    title: 'Pause anywhere',
+    copy: 'Floating pause stays close in other apps.',
   },
 ]
 
+const privacyPoints = [
+  'Local runs',
+  'No account, ads, or tracking',
+  'Bluetooth only for your treadmill',
+  'Internet only for updates',
+]
 </script>
 
 <template>
-  <div class="page">
-    <header class="site-header">
-      <div class="container">
-        <nav class="site-nav" aria-label="Main navigation">
-          <a class="brand" href="#top" aria-label="Tread Control home">
-            <span class="brand-mark" aria-hidden="true">
-              <Activity :size="18" :stroke-width="2.4" />
-            </span>
-            <span>Tread Control</span>
-          </a>
-          <div class="nav-links d-none d-md-flex">
-            <a href="#live">Live</a>
-            <a href="#themes">Themes</a>
-            <a href="#quiet">Privacy</a>
-          </div>
-          <a class="nav-pill" href="#download">Coming soon</a>
-        </nav>
-      </div>
-    </header>
+  <div id="top" class="page">
+    <a class="skip-link" href="#main">Skip to content</a>
 
-    <main id="top">
-      <section class="hero">
+    <SiteHeader :theme="theme" @toggle-theme="toggleTheme" />
+
+    <main id="main">
+      <!-- Hero -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="photo-backdrop hero-photo" aria-hidden="true">
+          <span class="photo-tint"></span>
+          <img
+            class="photo-img"
+            src="/media/backdrops/hero-sunrise-runners.webp"
+            alt=""
+            width="1920"
+            height="1280"
+            decoding="async"
+            fetchpriority="high"
+          />
+          <span class="photo-scrim"></span>
+          <span class="glow glow-hero-text"></span>
+          <span class="glow glow-hero-stage"></span>
+        </div>
+
         <div class="container">
-          <div class="row align-items-center g-5">
+          <div class="row align-items-center g-4 g-lg-5">
             <div class="col-lg-7">
-              <p class="eyebrow">
-                <span class="eyebrow-dot"></span>
-                Your treadmill, on your phone
-              </p>
-              <h1>Stop squinting at the console.</h1>
-              <p class="hero-copy">
-                Tread Control connects your Android phone to your treadmill, then puts
-                speed, incline, time and steps on one big, readable screen. Change
-                anything with a tap.
-              </p>
-              <div class="hero-actions">
-                <a class="button-primary is-disabled" href="#download" aria-disabled="true">
-                  <ArrowDownRight :size="18" />
-                  Android APK, coming soon
-                </a>
-                <a class="text-link" href="#live">See what it does</a>
+              <div class="hero-copy">
+                <p class="eyebrow">Treadmill companion</p>
+                <h1 id="hero-title">Your treadmill, on your phone.</h1>
+                <p class="hero-sub">Live speed, incline, steps, and tap-to-adjust control.</p>
+                <div class="hero-actions">
+                  <button type="button" class="cta-button" disabled>
+                    <Download :size="18" aria-hidden="true" />
+                    Android APK, coming soon.
+                  </button>
+                </div>
+                <p class="compat-line">
+                  <Bluetooth :size="15" aria-hidden="true" />
+                  <span>Works with treadmills that speak FTMS, WiLink, or KingSmith.</span>
+                </p>
               </div>
-              <p class="compat-line">
-                <Bluetooth :size="15" />
-                Works with treadmills that speak FTMS, WiLink, or KingSmith.
-              </p>
             </div>
 
             <div class="col-lg-5">
-              <div class="hero-board" aria-label="Example dashboard values from a demo run">
-                <div class="board-topline">
-                  <span class="live-pill"><span></span> Demo run</span>
-                  <span class="mono">Treadmill connected</span>
-                </div>
-                <div class="board-clock">00:51:01</div>
-                <div class="board-steps">
-                  <span class="steps-icon"><Footprints :size="25" /></span>
-                  <strong>813</strong>
-                  <span>steps</span>
-                </div>
-                <div class="board-progress" aria-hidden="true">
-                  <div class="board-progress-fill"></div>
-                </div>
-                <div class="row g-3 board-stats">
-                  <div class="col-6">
-                    <div class="stat-tile">
-                      <span class="stat-label"><TrendingUp :size="14" /> Speed</span>
-                      <div class="stat-value">5.4 <small>km/h</small></div>
-                    </div>
-                  </div>
-                  <div class="col-6">
-                    <div class="stat-tile">
-                      <span class="stat-label"><ArrowDownRight :size="14" /> Incline</span>
-                      <div class="stat-value">2.5 <small>%</small></div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <p class="hero-caption">
-                The dashboard keeps the numbers big, quiet, and easy to read mid-walk.
-              </p>
+              <HeroStage />
             </div>
           </div>
         </div>
       </section>
 
-      <section id="live" class="section section-live">
+      <!-- Features -->
+      <section id="features" class="section section-features" aria-labelledby="features-title">
         <div class="container">
-          <div class="section-heading">
-            <p class="eyebrow"><span class="eyebrow-dot"></span> Live session</p>
-            <h2>The controls sit where your thumb already is.</h2>
-            <p>
-              Start a walk, adjust it as you go, and tap through a row of readable
-              presets. Everything on the dashboard is there for a reason.
-            </p>
+          <div class="section-head">
+            <p class="eyebrow">Features</p>
+            <h2 id="features-title">Built for the walk.</h2>
+            <p class="section-sub">Glance, tap, keep going.</p>
           </div>
+
           <div class="row g-4">
-            <div v-for="feature in features" :key="feature.title" class="col-md-4">
-              <article class="feature-card" :class="`tone-${feature.tone}`">
-                <span class="feature-icon"><component :is="feature.icon" :size="22" /></span>
+            <div v-for="(feature, index) in features" :key="feature.title" class="col-md-4">
+              <article class="feature-card">
+                <div class="feature-top">
+                  <span class="feature-icon" aria-hidden="true">
+                    <component :is="feature.icon" :size="21" :stroke-width="2" />
+                  </span>
+                  <span class="feature-index" aria-hidden="true">0{{ index + 1 }}</span>
+                </div>
                 <h3>{{ feature.title }}</h3>
                 <p>{{ feature.copy }}</p>
               </article>
             </div>
           </div>
-          <div class="live-note">
-            <div class="live-note-icon"><Timer :size="24" /></div>
-            <p>
-              The belt keeps moving while you check a message. Tread Control keeps its
-              pause button nearby, in a notification and as a floating control.
-            </p>
-          </div>
         </div>
       </section>
 
-      <section id="themes" class="section section-themes">
-        <div class="container">
-          <div class="row align-items-end g-4 mb-4 mb-md-5">
-            <div class="col-lg-7">
-              <p class="eyebrow"><span class="eyebrow-dot"></span> Make it yours</p>
-              <h2>Eleven looks. Light or dark.</h2>
-            </div>
-            <div class="col-lg-5">
-              <p class="section-aside">
-                From quiet paper to neon dark. Pick a palette once and the whole app
-                follows, including the glow around your progress.
-              </p>
-            </div>
-          </div>
-
-          <div class="palette-grid">
-            <button
-              v-for="palette in palettes"
-              :key="palette.name"
-              type="button"
-              class="palette-chip"
-            >
-              <span class="palette-swatches" aria-hidden="true">
-                <span :style="{ background: palette.light }"></span>
-                <span :style="{ background: palette.dark }"></span>
-              </span>
-              <span class="palette-name">{{ palette.name }}</span>
-            </button>
-          </div>
+      <!-- Live -->
+      <section id="live" class="section section-live" aria-labelledby="live-title">
+        <div class="photo-backdrop live-photo" aria-hidden="true">
+          <span class="photo-tint"></span>
+          <img
+            class="photo-img"
+            src="/media/backdrops/walk-motion-steps.webp"
+            alt=""
+            width="1800"
+            height="1200"
+            loading="lazy"
+            decoding="async"
+          />
+          <span class="photo-scrim"></span>
+          <span class="glow glow-live"></span>
         </div>
-      </section>
 
-      <section id="quiet" class="section section-quiet">
         <div class="container">
-          <div class="quiet-panel">
-            <div class="row g-5 align-items-start">
-              <div class="col-lg-6">
-                <p class="eyebrow eyebrow-light"><span class="eyebrow-dot"></span> Your walks</p>
-                <h2>Close the app. Your walks stay put.</h2>
-                <p class="quiet-copy">
-                  Every session lands in local history with its distance, time, steps
-                  and a simple calendar. Open the app a month later and your walks are
-                  still on your phone.
-                </p>
+          <div class="live-panel">
+            <div class="row align-items-center g-4 g-lg-5">
+              <div class="col-lg-5">
+                <p class="eyebrow eyebrow-on-deep">Away from the app</p>
+                <h2 id="live-title">Pause follows you.</h2>
+                <p class="live-sub">Switch apps. Pause without switching back.</p>
+                <div class="live-tags" aria-label="Pause controls">
+                  <span>Notification control</span>
+                  <span>Floating pause</span>
+                </div>
               </div>
-              <div class="col-lg-6">
-                <div class="quiet-grid">
-                  <div class="quiet-card">
-                    <History :size="22" />
-                    <h3>History on your phone</h3>
-                    <p>Recent sessions, weekly totals, and a consistency calendar.</p>
+
+              <div class="col-lg-7">
+                <MediaFrame ratio="16 / 10">
+                  <div
+                    class="live-fallback"
+                    role="img"
+                    aria-label="Illustration of the pause control outside the app"
+                  >
+                    <span class="live-fallback-grid" aria-hidden="true"></span>
+
+                    <div class="notif-card" aria-hidden="true">
+                      <div class="notif-head">
+                        <span class="notif-dot"></span>
+                        <span>Tread Control</span>
+                        <span class="notif-meta">now</span>
+                      </div>
+                      <div class="notif-body">
+                        <div>
+                          <span class="notif-label">Speed</span>
+                          <strong>5.4 <small>km/h</small></strong>
+                        </div>
+                        <span class="notif-pause"><Pause :size="20" /></span>
+                      </div>
+                    </div>
+
+                    <span class="float-pause" aria-hidden="true">
+                      <Pause :size="14" :stroke-width="2.4" />
+                      Pause
+                    </span>
                   </div>
-                  <div class="quiet-card">
-                    <Layers :size="22" />
-                    <h3>A summary worth keeping</h3>
-                    <p>Each walk gets a clean recap card ready to share.</p>
+                </MediaFrame>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Themes -->
+      <section id="themes" class="section section-themes" aria-labelledby="themes-title">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">Themes</p>
+            <h2 id="themes-title">Eleven palettes. Light or dark.</h2>
+            <p class="section-sub">Tap a palette to preview both modes.</p>
+          </div>
+
+          <div class="row g-4 g-lg-5 align-items-stretch">
+            <div class="col-lg-5">
+              <div
+                class="theme-preview"
+                :style="{ '--p-light': activePalette.light, '--p-dark': activePalette.dark }"
+              >
+                <div class="theme-preview-head">
+                  <span class="label-mono">Preview</span>
+                  <span class="theme-preview-name" aria-live="polite">{{ activePalette.name }}</span>
+                </div>
+
+                <div class="mode-card is-light">
+                  <div class="mode-card-top">
+                    <span>Light</span>
+                    <span class="mode-dot" :style="{ background: activePalette.light }"></span>
                   </div>
-                  <div class="quiet-card quiet-card-wide">
-                    <ShieldCheck :size="22" />
-                    <h3>No account, no ads, no tracking.</h3>
-                    <p>
-                      Bluetooth is only for your treadmill. Internet is only for app
-                      updates. Your walks stay on your phone.
-                    </p>
+                  <div class="mode-body">
+                    <span class="mode-caption">Speed</span>
+                    <div class="mode-value">5.4<small>km/h</small></div>
+                    <div class="mode-track">
+                      <span :style="{ width: '72%', background: activePalette.light }"></span>
+                    </div>
+                    <span class="mode-hex">{{ activePalette.light }}</span>
+                  </div>
+                </div>
+
+                <div class="mode-card is-dark">
+                  <div class="mode-card-top">
+                    <span>Dark</span>
+                    <span class="mode-dot" :style="{ background: activePalette.dark }"></span>
+                  </div>
+                  <div class="mode-body">
+                    <span class="mode-caption">Speed</span>
+                    <div class="mode-value">5.4<small>km/h</small></div>
+                    <div class="mode-track">
+                      <span :style="{ width: '72%', background: activePalette.dark }"></span>
+                    </div>
+                    <span class="mode-hex">{{ activePalette.dark }}</span>
                   </div>
                 </div>
               </div>
             </div>
+
+            <div class="col-lg-7">
+              <div class="theme-grid" role="group" aria-label="Theme palettes">
+                <button
+                  v-for="(palette, index) in palettes"
+                  :key="palette.name"
+                  type="button"
+                  class="theme-chip"
+                  :aria-pressed="activeIndex === index"
+                  @click="activeIndex = index"
+                >
+                  <span class="theme-pair" aria-hidden="true">
+                    <span :style="{ background: palette.light }"></span>
+                    <span :style="{ background: palette.dark }"></span>
+                  </span>
+                  <span class="theme-chip-foot">
+                    <span class="theme-name">{{ palette.name }}</span>
+                    <span class="theme-check" aria-hidden="true">
+                      <Check :size="12" :stroke-width="3" />
+                    </span>
+                  </span>
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      <section id="download" class="section section-download">
+      <!-- Privacy and compatibility -->
+      <section id="privacy" class="section section-privacy" aria-labelledby="privacy-title">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">Privacy</p>
+            <h2 id="privacy-title">Quiet by default.</h2>
+            <p class="section-sub">Local runs. No account, no ads, no tracking.</p>
+          </div>
+
+          <div class="spec-card">
+            <div class="spec-grid">
+              <div class="spec-col">
+                <p class="spec-label">
+                  <Bluetooth :size="16" aria-hidden="true" />
+                  Compatibility
+                </p>
+                <p class="compat-statement">
+                  Works with treadmills that speak FTMS, WiLink, or KingSmith.
+                </p>
+                <ul class="spec-tags" aria-label="Supported protocols">
+                  <li>FTMS</li>
+                  <li>WiLink</li>
+                  <li>KingSmith</li>
+                </ul>
+              </div>
+
+              <div class="spec-col">
+                <p class="spec-label">
+                  <ShieldCheck :size="16" aria-hidden="true" />
+                  Privacy
+                </p>
+                <ul class="privacy-list">
+                  <li v-for="point in privacyPoints" :key="point" class="privacy-row">
+                    <span class="privacy-check" aria-hidden="true">
+                      <Check :size="13" :stroke-width="3" />
+                    </span>
+                    <span>{{ point }}</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Download -->
+      <section id="download" class="section section-download" aria-labelledby="download-title">
         <div class="container">
           <div class="download-card">
-            <p class="eyebrow justify-content-center"><span class="eyebrow-dot"></span> Android 8.0 and up</p>
-            <h2>Tread Control is almost ready.</h2>
-            <p class="download-copy">
-              The Android APK will be available here when it ships. No signup, no
-              waitlist, no email address needed.
-            </p>
-            <a class="button-primary is-disabled" href="#download" aria-disabled="true">
-              <Smartphone :size="18" />
-              Android APK, coming soon
-            </a>
-            <p class="download-footnote">
-              <MoonStar :size="14" /> Works in light and dark, with eleven themes.
-            </p>
+            <div class="photo-backdrop download-photo" aria-hidden="true">
+              <span class="photo-tint"></span>
+              <img
+                class="photo-img"
+                src="/media/backdrops/shoes-lacing-closeup.webp"
+                alt=""
+                width="1600"
+                height="1066"
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="photo-scrim"></span>
+              <span class="glow glow-download"></span>
+            </div>
+
+            <p class="eyebrow">Android</p>
+            <h2 id="download-title">Almost in your pocket.</h2>
+            <p class="download-sub">No signup, no waitlist. Just one APK.</p>
+            <button type="button" class="cta-button" disabled>
+              <Download :size="18" aria-hidden="true" />
+              Android APK, coming soon.
+            </button>
+            <p class="download-meta">Android 8.0 and up</p>
           </div>
         </div>
       </section>
     </main>
 
-    <footer class="site-footer">
-      <div class="container">
-        <div class="footer-row">
-          <a class="brand" href="#top">
-            <span class="brand-mark" aria-hidden="true">
-              <Activity :size="18" :stroke-width="2.4" />
-            </span>
-            <span>Tread Control</span>
-          </a>
-          <p class="footer-line">Your treadmill. Your phone. One less thing to squint at.</p>
-          <p class="footer-meta">Android app. Coming soon.</p>
-        </div>
-      </div>
-    </footer>
+    <SiteFooter />
   </div>
 </template>
