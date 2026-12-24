@@ -1,6 +1,6 @@
 # ThemeCarousel
 
-Non-interactive, continuous round-robin showcase of all 11 Tread Control themes. Each card pairs the real Light and Dark full phone captures in device frames.
+Non-interactive, continuous round-robin showcase of all 11 Walk themes. Each card pairs the real Light and Dark full phone captures in device frames.
 
 ## Usage
 
@@ -34,7 +34,7 @@ Or set the base explicitly:
 | --- | --- | --- | --- |
 | `mediaBase` | `String` | `'media/'` | Prefix for the default 22 image paths. A trailing slash is added when missing. An empty value falls back to `'media/'`. |
 | `shots` | `Object \| Array \| null` | `null` | Optional URL overrides. Object keys match theme name or key, case-insensitive. Array entries line up with the theme order. Each entry takes `{ name?, light, dark }` or `{ lightImage, darkImage }`. Missing fields fall back to the default paths. |
-| `label` | `String` | `'Tread Control themes'` | Accessible name on the root section. |
+| `label` | `String` | `'Walk themes'` | Accessible name on the root section. |
 
 ## Theme order and paths
 

@@ -73,7 +73,7 @@ const THEMES = [
 const props = defineProps({
   mediaBase: { type: String, default: 'media/' },
   shots: { type: [Object, Array], default: null },
-  label: { type: String, default: 'Tread Control themes' },
+  label: { type: String, default: 'Walk themes' },
 })
 
 function normalizeBase(value) {
@@ -116,8 +116,8 @@ const themes = computed(() => {
       name,
       light,
       dark,
-      altLight: `${name} theme in Light mode, Tread Control app screenshot`,
-      altDark: `${name} theme in Dark mode, Tread Control app screenshot`,
+      altLight: `Walk app screenshot, ${name} theme in Light mode`,
+      altDark: `Walk app screenshot, ${name} theme in Dark mode`,
     }
   })
 })
