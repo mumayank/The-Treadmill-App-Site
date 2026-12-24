@@ -1,11 +1,13 @@
-# Tread Control site
+# Walk site
 
-Showcase site for Tread Control, an Android app for Bluetooth treadmills.
+Showcase site for Walk, an Android app for Bluetooth treadmills.
 
 - Live site: https://mumayank.github.io/The-Treadmill-App-Site/
 - Stack: Vue 3, Vite, Bootstrap, local Fontsource fonts
-- APK (coming soon): `apk/tread-control.apk`
+- APK (coming out in a few hours): `apk/tread-control.apk`
 - Deploys to GitHub Pages on every push to `main`
+- Icon: `src/assets/walk-mark.svg` and `public/favicon.svg`, with generated PNGs at `public/icon-192.png`, `public/icon-512.png` and `public/apple-touch-icon.png`
+- Social preview: `public/og.png` with CTA "Android APK, coming out in a few hours."
 
 ## Local development
 

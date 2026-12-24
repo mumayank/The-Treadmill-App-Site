@@ -1,16 +1,17 @@
 <script setup>
-import { Activity, ArrowUp } from 'lucide-vue-next'
+import { ArrowUp } from 'lucide-vue-next'
+import walkMark from '../assets/walk-mark.svg'
 </script>
 
 <template>
   <footer class="site-footer">
     <div class="container">
       <div class="footer-row">
-        <a class="brand" href="#top" aria-label="Tread Control, back to top">
-          <span class="brand-mark" aria-hidden="true">
-            <Activity :size="16" :stroke-width="2.4" />
+        <a class="brand" href="#top" aria-label="Walk, back to top">
+          <span class="brand-mark">
+            <img :src="walkMark" alt="" width="30" height="30" aria-hidden="true" />
           </span>
-          <span>Tread Control</span>
+          <span>Walk</span>
         </a>
 
         <p class="footer-note">One less thing to squint at.</p>

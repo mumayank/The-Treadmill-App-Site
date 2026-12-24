@@ -5,8 +5,8 @@ import { ClipboardList, History } from 'lucide-vue-next'
 const props = defineProps({
   lightImage: { type: String, default: '' },
   darkImage: { type: String, default: '' },
-  lightAlt: { type: String, default: 'Tread Control history screen in light mode' },
-  darkAlt: { type: String, default: 'Tread Control walk summary in dark mode' },
+  lightAlt: { type: String, default: 'Walk history screen in light mode' },
+  darkAlt: { type: String, default: 'Walk summary screen in dark mode' },
   lightLabel: { type: String, default: 'History' },
   darkLabel: { type: String, default: 'Summary' },
   mediaPaths: { type: Object, default: null },
@@ -84,10 +84,10 @@ function fail(key) {
             v-else
             class="placeholder"
             role="img"
-            :aria-label="`${screen.label} screenshot coming soon.`"
+            :aria-label="`${screen.label} screenshot unavailable.`"
           >
             <component :is="screen.icon" :size="26" :stroke-width="1.6" aria-hidden="true" />
-            <span class="ph-note">Screenshot coming soon.</span>
+            <span class="ph-note">Screenshot unavailable.</span>
           </div>
         </div>
         <figcaption>

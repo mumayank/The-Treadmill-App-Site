@@ -11,7 +11,7 @@ import ThemeCarousel from './components/ThemeCarousel.vue'
 import WhyStrip from './components/WhyStrip.vue'
 import ZoomCrop from './components/ZoomCrop.vue'
 
-const STORAGE_KEY = 'tread-control-theme'
+const STORAGE_KEY = 'walk-theme'
 const THEME_COLORS = { light: '#f6f2ea', dark: '#0b1119' }
 
 function readStoredTheme() {
@@ -170,7 +170,7 @@ const themeShots = {
                 <div class="hero-actions">
                   <button type="button" class="cta-button" disabled>
                     <Download :size="18" aria-hidden="true" />
-                    Android APK, coming soon.
+                    Android APK, coming out in a few hours.
                   </button>
                 </div>
                 <p class="compat-line">
@@ -186,11 +186,11 @@ const themeShots = {
                 <span class="stage-glow" aria-hidden="true"></span>
                 <span class="stage-note" aria-hidden="true">11 themes inside</span>
                 <div class="hero-device">
-                  <DeviceFrame aspect="9 / 20" label="Tread Control live dashboard clip">
+                  <DeviceFrame aspect="9 / 20" label="Walk live dashboard clip">
                     <ShowcaseVideo
                       :src="media.clip"
                       :poster="media.poster"
-                      label="Live dashboard clip, timer ticking from 42:01 to 42:12"
+                      label="Walk dashboard clip, timer counting down toward one hour"
                       :threshold="0.4"
                     />
                   </DeviceFrame>
@@ -215,8 +215,8 @@ const themeShots = {
               <HistoryShowcase
                 :light-image="media.historyLight"
                 :dark-image="media.historyDark"
-                light-alt="Tread Control workout history in light mode"
-                dark-alt="Tread Control workout history in dark mode"
+                light-alt="Walk workout history in light mode"
+                dark-alt="Walk workout history in dark mode"
                 light-label="History light"
                 dark-label="History dark"
                 heading="All walks, one view."
@@ -416,7 +416,7 @@ const themeShots = {
             <p class="download-sub">No signup, no waitlist. Just one APK.</p>
             <button type="button" class="cta-button" disabled>
               <Download :size="18" aria-hidden="true" />
-              Android APK, coming soon.
+              Android APK, coming out in a few hours.
             </button>
             <p class="download-meta">Android 8.0 and up</p>
           </div>

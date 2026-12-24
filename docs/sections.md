@@ -1,6 +1,6 @@
 # Showcase sections
 
-Four Vue 3 components in `src/components/`. Each uses scoped styles and adapts to the toolbar theme through site tokens.
+Section components in `src/components/` use scoped styles and follow the site theme tokens. Motion and media helpers (`ShowcaseVideo`, `DeviceFrame`, `ZoomCrop`) live in `docs/motion.md`; the continuous theme carousel is detailed in `docs/theme-carousel.md`.
 
 ## Theme tokens
 
@@ -15,7 +15,7 @@ Tints use `color-mix()` and `currentColor` rules. No component assumes a white p
 
 ## ThemeCarousel
 
-Non-interactive continuous rail of all 11 real app themes. Each card shows the Light and Dark full captures in device frames. See `docs/theme-carousel.md` for the full asset map and behavior notes.
+Non-interactive continuous rail of all 11 Walk themes. Each card shows the Light and Dark full captures in device frames. See `docs/theme-carousel.md` for the full asset map and behavior notes.
 
 ### Props
 
@@ -50,8 +50,8 @@ Compact two-screen showcase for real History and Summary captures.
 | --- | --- | --- | --- |
 | `lightImage` | `String` | `''` | History screenshot URL. |
 | `darkImage` | `String` | `''` | Summary screenshot URL. |
-| `lightAlt` | `String` | `'Tread Control history screen in light mode'` | Alt text for the first screen. |
-| `darkAlt` | `String` | `'Tread Control walk summary in dark mode'` | Alt text for the second screen. |
+| `lightAlt` | `String` | `'Walk history screen in light mode'` | Alt text for the first screen. |
+| `darkAlt` | `String` | `'Walk summary screen in dark mode'` | Alt text for the second screen. |
 | `lightLabel` | `String` | `'History'` | Caption and placeholder label. |
 | `darkLabel` | `String` | `'Summary'` | Caption and placeholder label. |
 | `mediaPaths` | `Object \| null` | `null` | Optional fallback URLs under `light`/`history` and `dark`/`summary`. |
@@ -61,7 +61,8 @@ Compact two-screen showcase for real History and Summary captures.
 ### Behavior
 
 - Both images use `loading="lazy"` and `decoding="async"`.
-- Missing or broken images show a labeled placeholder with a caption.
+- Missing or broken images show a labeled placeholder and the caption.
+- Unavailable placeholders read `Screenshot unavailable.` and announce the screen name.
 - Placeholders never draw fake app UI.
 - Two columns stay side by side down to 360px, then stack.
 
@@ -74,39 +75,39 @@ Compact two-screen showcase for real History and Summary captures.
 />
 ```
 
-## PrivacySection
-
-Small privacy block with four icon facts and one compatibility line.
-
-### Props
-
-| Prop | Type | Default | Notes |
-| --- | --- | --- | --- |
-| `eyebrow` | `String` | `'Private by default'` | Tiny label. |
-| `heading` | `String` | `'Your walks stay yours.'` | Keep at 5 words or fewer. |
-
-### Behavior
-
-- Renders the compatibility line once: `Works with treadmills that speak FTMS, WiLink, or KingSmith.`
-- Facts stay as short single-sentence rows.
-- No legal or formal copy.
-- Heading id is generated per instance.
-
 ## WhyStrip
 
-Three compact reason cards.
+Single compact card with an icon, one heading, one supporting line, and a decorative footprints mark.
 
 ### Props
 
 | Prop | Type | Default | Notes |
 | --- | --- | --- | --- |
-| `label` | `String` | `'Why Walk'` | Accessible name for the card list. |
+| `label` | `String` | `'Why Walk'` | Accessible name for the section. |
 
 ### Behavior
 
-- Cards: one uncluttered dashboard, direct speed/incline/pause controls, pause from other apps.
-- Each card has a 3 to 4 word heading and one short line.
-- Three columns on desktop, stacked on mobile.
+- Card heading is `One simple screen` with the line `See your walk and change speed or incline.`
+- One card at every width; the decorative mark hides below 640px.
+- Pointer hover tints the border; reduced motion disables the transition.
+
+## PrivacySection
+
+Single column privacy card with four icon facts and one compatibility row.
+
+### Props
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `eyebrow` | `String` | `'Private by default'` | Declared default; the current card renders the facts list directly. |
+| `heading` | `String` | `'Your walks stay yours.'` | Declared default; keep at 5 words or fewer. |
+
+### Behavior
+
+- Renders four short single-sentence facts in a single column list.
+- Compatibility row stays exact: `Works with treadmills that speak FTMS, WiLink, or KingSmith.`
+- Icon tiles use local accent and blue tokens.
+- No legal or formal copy.
 
 ## Integration notes
 
