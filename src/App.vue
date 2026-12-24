@@ -215,8 +215,8 @@ const themeShots = {
                   :src="media.dashboardLight"
                   alt="Speed and incline controls closeup"
                   :focus-x="0.5"
-                  :focus-y="0.725"
-                  :zoom="1.9"
+                  :focus-y="0.635"
+                  :zoom="1.25"
                   ratio="4 / 3"
                   reveal
                 />

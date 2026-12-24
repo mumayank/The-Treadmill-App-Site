@@ -785,6 +785,17 @@ section.section-themes .rail-head {
   display: none;
 }
 
+@media (min-width: 576px) {
+  section.section-themes .rail-stage.has-shots .pair-card {
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+
+  section.section-themes .rail-stage.has-shots .pair-big {
+    height: auto;
+    min-height: 118px;
+  }
+}
+
 /* ------------------------------------------------------------------
    History and summary
 ------------------------------------------------------------------ */
@@ -1061,7 +1072,7 @@ section.section-privacy .privacy-intro .compat svg {
   }
 
   .hero-stage .stage-note {
-    top: 7%;
+    top: -8px;
     left: 0;
   }
 }
