@@ -13,63 +13,32 @@ All components consume the existing tokens with local fallbacks:
 
 Tints use `color-mix()` and `currentColor` rules. No component assumes a white page. Dark mode works when the root theme flips these tokens.
 
-## ThemeRail
+## ThemeCarousel
 
-Interactive palette strip for the 11 Walk themes with light and dark accent pairs.
+Non-interactive continuous rail of all 11 Walk themes. Each card shows the Light and Dark full captures in device frames. See `docs/theme-carousel.md` for the full asset map and behavior notes.
 
 ### Props
 
 | Prop | Type | Default | Notes |
 | --- | --- | --- | --- |
-| `shots` | `Object \| Array \| null` | `null` | Maps palette name or index to `{ light, dark }` image URLs. |
-| `initial` | `String \| Number` | `'Base'` | Palette name or index to select first. |
-| `heading` | `String` | `'Pick a look.'` | Keep at 5 words or fewer. |
-| `line` | `String` | `'Tap a palette to preview light and dark.'` | One short line. |
-
-### Events
-
-- `select`: emits the selected palette object `{ name, light, dark }`.
+| `mediaBase` | `String` | `'media/'` | Prefix for default image paths. Trailing slash added when missing. |
+| `shots` | `Object \| Array \| null` | `null` | Optional URL overrides keyed by theme name or key, or by theme order. |
+| `label` | `String` | `'Walk themes'` | Accessible name on the root section. |
 
 ### Behavior
 
-- Every palette is a real `<button>` with `aria-pressed`.
-- Arrow keys, Home, and End move selection and focus.
-- The selected pair always shows both hex values.
-- Screenshots render only when `shots` supplies URLs for the selected palette.
-- Broken screenshot URLs drop out and leave the color pair.
-- With `shots` absent, no image markup or fake screens render.
+- Cards are plain list items with no buttons, links, tabs, or focus targets.
+- All 11 themes render both Light and Dark real screenshots.
+- The track loops continuously and pauses while held, offscreen, or on a hidden tab.
+- Under `prefers-reduced-motion: reduce`, duplicate cards are removed and all 11 cards show in a static grid.
 
 ### Example
 
 ```vue
-<ThemeRail
-  :shots="{
-    Base: { light: '/shots/themes/base-light.png', dark: '/shots/themes/base-dark.png' },
-    HUD: { light: '/shots/themes/hud-light.png', dark: '/shots/themes/hud-dark.png' },
-  }"
-  initial="Base"
-/>
+<ThemeCarousel :shots="themeShots" />
 ```
 
-Array form works too: `shots[0]` is Base, `shots[1]` is Editorial, and so on.
-
-## ThemeCarousel
-
-Continuous round-robin strip of all 11 Walk themes, with each card pairing real Light and Dark phone captures.
-
-### Props
-
-| Prop | Type | Default | Notes |
-| --- | --- | --- | --- |
-| `mediaBase` | `String` | `'media/'` | Base path for the 22 theme captures. |
-| `shots` | `Object \| Array \| null` | `null` | Optional per-theme image overrides. |
-| `label` | `String` | `'Walk themes'` | Accessible name for the carousel. |
-
-### Behavior
-
-- Uses `DeviceFrame` and real captures under `public/media/`.
-- Hold anywhere to pause; reduced motion shows one static grid.
-- Full details live in `docs/theme-carousel.md`.
+`shots` accepts an object shaped like `{ Base: { light, dark }, Editorial: { light, dark }, ... }` or an array in theme order.
 
 ## HistoryShowcase
 
