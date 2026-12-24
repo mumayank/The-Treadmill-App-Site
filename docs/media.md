@@ -26,7 +26,7 @@ Base light and dark are the `dashboard-*` files. The manifest `themes` array map
 
 ## What is fake
 
-- Treadmill status: FTMS, connected, running, 5.4 km/h, 2.5% incline, 1234.5 m, 812 steps, 47 kcal, device "Fake session review".
+- Treadmill status: fake session review, connected, running, 5.4 km/h, 2.5% incline, 1234.5 m, 812 steps, 47 kcal.
 - Dashboard stills use the harness start of 2520 s (42:00, 70%).
 - Clip first frame shows 42:01 (2521 s). Clip last frame shows 42:12 (2532 s).
 - Poster shows 42:04 (2524 s), speed 7.0, incline 4, 827 steps.
@@ -85,8 +85,6 @@ adb -s emulator-5554 shell screenrecord --size 1080x2400 --bit-rate 8000000 --ti
 adb -s emulator-5554 pull /sdcard/tread.mp4 raw.mp4
 ffmpeg -i raw.mp4 -vf "fps=30,scale=720:1600:flags=lanczos,format=yuv420p" \
   -c:v libx264 -preset slow -crf 21 -profile:v high -level 4.0 -movflags +faststart -an dashboard-clip.mp4
-ffmpeg -ss 3.5 -i raw.mp4 -frames:v 1 poster.png
-cwebp -q 86 poster.png -o dashboard-poster.webp
 ```
 
 The emulator ran in demo mode for a clean status bar. Reboot or `com.android.systemui.demo -e command exit` restores it.
