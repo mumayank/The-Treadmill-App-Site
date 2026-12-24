@@ -27,7 +27,10 @@ Base light and dark are the `dashboard-*` files. The manifest `themes` array map
 ## What is fake
 
 - Treadmill status: FTMS, connected, running, 5.4 km/h, 2.5% incline, 1234.5 m, 812 steps, 47 kcal, device "Fake session review".
-- Dashboard timer starts at 2520 s (42:00, 70%) and ticks up.
+- Dashboard stills use the harness start of 2520 s (42:00, 70%).
+- Clip first frame shows 42:01 (2521 s). Clip last frame shows 42:11 (2531 s).
+- Poster shows 42:04 (2524 s), speed 7.0, incline 4.
+- Manifest elapsed fields match those visible timers.
 - The clip scripts speed and incline changes every 2 s (5.4 to 7.0 km/h, 2.5 to 4.0%). Steps and distance tick too.
 - History has 23 synthetic entries. Summary uses 42:00, 4.52 km, 5120 steps, 268 kcal, 6.4 km/h.
 - Status bar is emulator demo mode: 12:00, full bars, 100% battery. It is not app UI.
@@ -80,6 +83,13 @@ cwebp -q 86 poster.png -o dashboard-poster.webp
 ```
 
 The emulator ran in demo mode for a clean status bar. Reboot or `com.android.systemui.demo -e command exit` restores it.
+
+## Checks
+
+- Every file listed in the manifest exists and its byte size is recorded.
+- All 11 light and 11 dark theme renders use their own palette.
+- Palette check: the accent button and background gradient match `ThemePalettes.kt` dark values.
+- All 22 theme files have unique SHA-256 hashes.
 
 ## Notes and gaps
 
