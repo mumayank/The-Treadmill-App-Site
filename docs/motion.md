@@ -54,7 +54,7 @@ Slim generic phone shell around any slot. No brand marks, no browser chrome.
 - Side buttons are decorative and hidden from assistive tech.
 - The dark shell stays dark in both modes; the outer hairline uses `var(--line)`
   so it separates from either page background.
-- `ShowcaseVideo` fills the screen as is. A plain `<img>` slot needs
+- `ShowcaseVideo` fills the screen directly. A plain `<img>` slot needs
   `width: 100%; height: 100%; object-fit: cover; display: block` or an
   equivalent class.
 
