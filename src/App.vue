@@ -11,7 +11,7 @@ import ThemeRail from './components/ThemeRail.vue'
 import WhyStrip from './components/WhyStrip.vue'
 import ZoomCrop from './components/ZoomCrop.vue'
 
-const STORAGE_KEY = 'tread-control-theme'
+const STORAGE_KEY = 'walk-theme'
 const THEME_COLORS = { light: '#f6f2ea', dark: '#0b1119' }
 
 function readStoredTheme() {

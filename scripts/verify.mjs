@@ -16,6 +16,7 @@ const rootCopyFiles = ['index.html', 'README.md', 'AGENTS.md']
 const brandFiles = [
   ...rootCopyFiles,
   'docs/copy.md',
+  'docs/sections.md',
   'public/site.webmanifest',
   'public/favicon.svg',
   'src/assets/walk-mark.svg',
@@ -23,6 +24,10 @@ const brandFiles = [
   'src/components/SiteHeader.vue',
   'src/components/SiteFooter.vue',
 ]
+const legacyBrandPattern = /\btread[\s-]+control\b/i
+const legacyComingSoonPattern = /\bcoming soon\b/i
+const allowedApkPath = /apk\/tread-control\.apk/gi
+const stripAllowedApkPath = (text) => text.replace(allowedApkPath, '')
 const iconAssets = [
   'src/assets/walk-mark.svg',
   'public/favicon.svg',
@@ -235,14 +240,15 @@ if (existsSync(join(root, 'index.html'))) {
 }
 
 // Brand, CTA, icon, manifest and social metadata checks.
-for (const file of brandFiles) {
+const legacyCopyFiles = [...new Set([...brandFiles, ...srcFiles])]
+for (const file of legacyCopyFiles) {
   if (!existsSync(join(root, file))) {
     if (!requiredFiles.includes(file)) errors.push(`${file} is missing`)
     continue
   }
   const content = read(file)
-  scanLines(file, content, (line) => /\bTread Control\b/i.test(line), 'legacy brand name; use Walk')
-  scanLines(file, content, (line) => /\bcoming soon\b/i.test(line), `legacy CTA wording; use "${cta}"`)
+  scanLines(file, content, (line) => legacyBrandPattern.test(stripAllowedApkPath(line)), 'legacy brand name; use Walk')
+  scanLines(file, content, (line) => legacyComingSoonPattern.test(stripAllowedApkPath(line)), `legacy CTA wording; use "${cta}"`)
 }
 
 if (existsSync(join(root, 'src/App.vue'))) {
@@ -472,6 +478,13 @@ if (existsSync(distManifestPath)) {
   }
 } else {
   distProblems.push('dist/site.webmanifest is missing after build')
+}
+const distScripts = walk('dist/assets').filter((file) => file.endsWith('.js'))
+if (!distScripts.length) distProblems.push('dist/assets has no JavaScript bundle to inspect')
+for (const file of distScripts) {
+  const content = stripAllowedApkPath(readFileSync(join(root, file), 'utf8'))
+  if (legacyBrandPattern.test(content)) distProblems.push(`${file} contains legacy Tread Control copy`)
+  if (legacyComingSoonPattern.test(content)) distProblems.push(`${file} contains legacy coming soon copy`)
 }
 if (distProblems.length) {
   console.error(`verify: ${distProblems.length} built output issue(s) found`)
