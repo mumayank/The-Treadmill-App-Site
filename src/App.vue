@@ -185,7 +185,7 @@ const themeShots = {
                     <ShowcaseVideo
                       :src="media.clip"
                       :poster="media.poster"
-                      label="Live dashboard clip, timer ticking from 42:01 to 42:11"
+                      label="Live dashboard clip, timer ticking from 42:01 to 42:12"
                       :threshold="0.4"
                     />
                   </DeviceFrame>
