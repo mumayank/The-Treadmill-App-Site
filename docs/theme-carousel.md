@@ -1,17 +1,20 @@
 # ThemeCarousel
 
-Non-interactive, continuous round-robin showcase of all 11 Walk themes. Each card pairs the real Light and Dark full phone captures in device frames.
+Continuous round-robin showcase of all 11 Walk themes. Each card pairs the real Light and Dark full phone captures in device frames. The list runs edge to edge, holds still under a finger or pointer, and responds to horizontal drags and flings with friction.
 
 ## Usage
 
-```vue
-<script setup>
-import ThemeCarousel from './components/ThemeCarousel.vue'
-</script>
+Place the carousel outside the page container inside a full-bleed section. The section heading can stay inside `.container`; the carousel spans the viewport width.
 
-<template>
-  <ThemeCarousel />
-</template>
+```vue
+<section id="themes" class="section section-themes" aria-labelledby="themes-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="themes-title">Eleven palettes. Light or dark.</h2>
+    </div>
+  </div>
+  <ThemeCarousel :shots="themeShots" />
+</section>
 ```
 
 Default import works with no props. Asset paths are relative `media/...` URLs, the same convention as the existing App media helper, so the Vite base prefix resolves in dev and production.
@@ -58,15 +61,23 @@ All 22 captures are 1080 x 2400. Images carry honest `width` and `height`, descr
 
 ## Behavior
 
-- Cards are plain list items with theme name, Light frame, and Dark frame. No buttons, links, tabs, click actions, hover selection, or focus targets.
-- The track renders the 11 cards twice. The second half is `aria-hidden="true"`. The loop translates the track with `translate3d` and wraps the offset modulo the measured width of one full set, so the reset is invisible at any viewport width.
-- Speed is a constant 62 px per second. Card width is `clamp(272px, 86vw, 470px)` with `clamp(28px, 4.4vw, 56px)` between cards. The period is remeasured through `ResizeObserver` and window resize; the loop keeps its relative progress across resizes.
-- Hold anywhere on the carousel with mouse, pen, or touch to pause while held. Release, `pointercancel`, or leaving the carousel resumes from the exact pixel. Pointer hold timestamps are discarded while paused.
-- The viewport uses `touch-action: pan-y`, so vertical page scrolling still works on touch. Images and cards prevent native drag and text selection while in motion mode.
-- Animation stops while the tab is hidden, while the carousel is offscreen, and while held. It resumes without a time jump when all three conditions clear.
+- Cards are plain list items with theme name, Light frame, and Dark frame. No buttons, links, tabs, click actions, hover selection, or focus targets. The only visible interaction is grabbing, dragging, and flinging the list.
+- The page has no hold hint text. The cursor changes from grab to grabbing while dragging, and the viewport uses `touch-action: pan-y` so vertical page scrolling still works on touch.
+- The track renders the 11 cards twice. The second half is `aria-hidden="true"`. The loop translates the track with `translate3d` and wraps the offset modulo the measured width of one full set, so the loop is seamless in both directions at any viewport width.
+- Default speed is 62 px per second, moving the list left. Card width is `clamp(272px, 86vw, 470px)` with `clamp(28px, 4.4vw, 56px)` between cards. The period is remeasured through `ResizeObserver` and window resize; the loop keeps its relative progress across resizes.
+- Pressing anywhere on the carousel with mouse, pen, or touch stops the automatic motion at the current pixel. While held, moving left or right drags the list one to one and wraps seamlessly in either direction. Releasing without a fling waits at that pixel, then starts moving left again with a smooth train-like acceleration from rest back to default speed.
+- Fling direction follows the content. A left fling (the default direction) is velocity above default; exponential friction reduces the excess speed down to 62 px per second, then the list keeps moving at default speed. A left release slower than default eases back up to default without overshooting.
+- A right fling (opposite the default direction) decays under friction until it reaches rest, dwells for a short beat, then accelerates left from rest back to default speed with zero acceleration at both ends. Once it reaches 62 px per second it stops accelerating and holds that speed.
+- The physics live in `src/components/themeCarouselPhysics.js`: `CAROUSEL_PHYSICS`, `stepCarouselPhysics`, `flingStateFromVelocity`, `computeContentFlingVelocity`, and `wrapPosition`. Frame time is capped at 0.1 seconds and all motion is frame-rate independent.
+- Release velocity is sampled from pointer positions inside the recent 90 ms window, clamped to the maximum fling speed. A pointer held still before release has zero release velocity and uses the smooth restart.
+- Animation stops while the tab is hidden, while the carousel is offscreen, and while held. It resumes without a time jump when all three conditions clear. Hiding the tab or blurring the window during a drag cancels the drag cleanly and restarts from rest.
 - All listeners and observers are removed, and any pending animation frame is canceled on unmount.
-- Under `prefers-reduced-motion: reduce` (at load or flipped live) the duplicate set is removed, all JavaScript animation stops, and the component renders one accessible grid of all 11 cards with native page scrolling. Card surfaces, borders, text, labels, and accent dots follow existing site tokens with literal fallbacks.
+- Under `prefers-reduced-motion: reduce` (at load or flipped live) the duplicate set is removed, all JavaScript animation stops, and the component renders one accessible static grid of all 11 cards aligned to the page container with native page scrolling. Card surfaces, borders, text, labels, and accent dots follow existing site tokens with literal fallbacks.
+
+## Tests
+
+`npm test` runs the dependency-free Node tests in `scripts/theme-carousel-physics.test.mjs`. `npm run verify` runs those tests before the copy, asset, and build checks.
 
 ## Styling
 
-Root sets local aliases with fallbacks: `--ink`, `--muted`, `--card`, `--line`, `--accent`, `--shadow`, `--display`, `--body`, `--mono`. Phone frames use the shared `DeviceFrame` component with `tone="light"` and `tone="dark"` and `aspect="9 / 20"`. Scoped styles only; no global stylesheet edits are needed. The component carries no outer section padding and expects placement inside the page container.
+Root sets local aliases with fallbacks: `--ink`, `--muted`, `--card`, `--line`, `--accent`, `--shadow`, `--display`, `--body`, `--mono`. Phone frames use the shared `DeviceFrame` component with `tone="light"` and `tone="dark"` and `aspect="9 / 20"`. Scoped styles only; no global stylesheet edits are needed. The viewport clips horizontally at the real page edges and fills the viewport width, so place the component outside `.container` in a full-bleed section.

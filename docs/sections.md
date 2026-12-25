@@ -15,7 +15,7 @@ Tints use `color-mix()` and `currentColor` rules. No component assumes a white p
 
 ## ThemeCarousel
 
-Non-interactive continuous rail of all 11 Walk themes. Each card shows the Light and Dark full captures in device frames. See `docs/theme-carousel.md` for the full asset map and behavior notes.
+Edge-to-edge continuous rail of all 11 Walk themes. Each card shows the Light and Dark full captures in device frames. Drag or fling horizontally; holding pauses, and releases accelerate back to the default speed. See `docs/theme-carousel.md` for the full asset map and behavior notes.
 
 ### Props
 
@@ -27,9 +27,9 @@ Non-interactive continuous rail of all 11 Walk themes. Each card shows the Light
 
 ### Behavior
 
-- Cards are plain list items with no buttons, links, tabs, or focus targets.
-- All 11 themes render both Light and Dark real screenshots.
-- The track loops continuously and pauses while held, offscreen, or on a hidden tab.
+- Cards are plain list items with no buttons, links, tabs, or focus targets. Horizontal drag and fling are the only interactions.
+- All 11 themes render both Light and Dark real screenshots. Place the carousel outside `.container` so the strip reaches the viewport edges.
+- The track loops continuously, pauses while held, and uses friction physics for flings. Animation stops offscreen or on a hidden tab.
 - Under `prefers-reduced-motion: reduce`, duplicate cards are removed and all 11 cards show in a static grid.
 
 ### Example

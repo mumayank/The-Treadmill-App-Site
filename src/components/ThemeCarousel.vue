@@ -2,8 +2,16 @@
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import DeviceFrame from './DeviceFrame.vue'
 import { usePrefersReducedMotion } from '../composables/usePrefersReducedMotion'
+import {
+  CAROUSEL_PHYSICS,
+  computeContentFlingVelocity,
+  createCruiseState,
+  createTrainStartState,
+  flingStateFromVelocity,
+  stepCarouselPhysics,
+  wrapPosition,
+} from './themeCarouselPhysics'
 
-const SPEED_PX_PER_SECOND = 62
 const MAX_FRAME_SECONDS = 0.1
 
 const THEMES = [
@@ -125,11 +133,14 @@ const themes = computed(() => {
 const prefersReducedMotion = usePrefersReducedMotion()
 const rootEl = ref(null)
 const trackEl = ref(null)
+const isDragging = ref(false)
 const copies = computed(() => (prefersReducedMotion.value ? 1 : 2))
 
-const heldPointers = new Set()
 let period = 0
 let position = 0
+let physicsState = createCruiseState()
+let drag = null
+let activePointerId = null
 let rafId = 0
 let lastFrame = null
 let pageVisible = true
@@ -137,12 +148,19 @@ let inView = true
 let resizeObserver = null
 let intersectionObserver = null
 
+function nowMs() {
+  return typeof performance !== 'undefined' && typeof performance.now === 'function'
+    ? performance.now()
+    : Date.now()
+}
+
 function shouldRun() {
   return Boolean(
     !prefersReducedMotion.value &&
       pageVisible &&
       inView &&
-      heldPointers.size === 0 &&
+      !isDragging.value &&
+      activePointerId === null &&
       period > 0,
   )
 }
@@ -174,8 +192,10 @@ function frame(now) {
   }
   const elapsed = Math.min((now - lastFrame) / 1000, MAX_FRAME_SECONDS)
   lastFrame = now
-  if (elapsed > 0) {
-    position = (position + SPEED_PX_PER_SECOND * elapsed) % period
+  if (elapsed > 0 && period > 0) {
+    const step = stepCarouselPhysics(physicsState, elapsed)
+    physicsState = step.state
+    position = wrapPosition(position + step.distance, period)
     applyTransform()
   }
   rafId = requestAnimationFrame(frame)
@@ -247,28 +267,101 @@ function setupObservers() {
   }
 }
 
+function clearDragState() {
+  const pointerId = activePointerId
+  activePointerId = null
+  drag = null
+  isDragging.value = false
+  if (pointerId !== null && rootEl.value?.hasPointerCapture?.(pointerId)) {
+    try {
+      rootEl.value.releasePointerCapture(pointerId)
+    } catch {
+      // Capture may already be gone after pointerup or pointercancel.
+    }
+  }
+}
+
+function cancelDragToRestart() {
+  if (activePointerId === null && !drag) return
+  clearDragState()
+  physicsState = createTrainStartState()
+}
+
+function addDragSample(x) {
+  if (!drag) return
+  const t = nowMs()
+  drag.samples.push({ x, t })
+  const cutoff = t - CAROUSEL_PHYSICS.velocityWindowMs * 2
+  while (drag.samples.length > 2 && drag.samples[0].t < cutoff) {
+    drag.samples.shift()
+  }
+}
+
 function onVisibilityChange() {
   pageVisible = document.visibilityState !== 'hidden'
-  if (!pageVisible) heldPointers.clear()
+  if (!pageVisible) cancelDragToRestart()
   syncMotion()
 }
 
 function onWindowBlur() {
-  if (!heldPointers.size) return
-  heldPointers.clear()
+  if (activePointerId === null) return
+  cancelDragToRestart()
   syncMotion()
 }
 
 function onPointerDown(event) {
-  if (prefersReducedMotion.value) return
+  if (prefersReducedMotion.value || period <= 0) return
   if (event.pointerType === 'mouse' && event.button !== 0) return
-  heldPointers.add(event.pointerId)
+  if (activePointerId !== null) return
+  activePointerId = event.pointerId
+  drag = {
+    pointerId: event.pointerId,
+    startX: event.clientX,
+    startPosition: position,
+    samples: [{ x: event.clientX, t: nowMs() }],
+  }
+  isDragging.value = true
+  stopLoop()
+  try {
+    rootEl.value?.setPointerCapture?.(event.pointerId)
+  } catch {
+    // Pointer capture is an enhancement; root pointer handlers still work.
+  }
+}
+
+function onPointerMove(event) {
+  if (!drag || event.pointerId !== activePointerId) return
+  const deltaX = event.clientX - drag.startX
+  position = wrapPosition(drag.startPosition - deltaX, period)
+  addDragSample(event.clientX)
+  applyTransform()
+}
+
+function finishPointer(event, allowFling) {
+  if (!drag || event.pointerId !== activePointerId) return
+  let releaseVelocity = 0
+  if (allowFling) {
+    addDragSample(event.clientX)
+    releaseVelocity = computeContentFlingVelocity(drag.samples)
+  }
+  clearDragState()
+  physicsState = allowFling
+    ? flingStateFromVelocity(releaseVelocity)
+    : createTrainStartState()
   syncMotion()
 }
 
-function onPointerEnd(event) {
-  if (!heldPointers.delete(event.pointerId)) return
-  syncMotion()
+function onPointerUp(event) {
+  finishPointer(event, true)
+}
+
+function onPointerCancel(event) {
+  finishPointer(event, false)
+}
+
+function onLostPointerCapture(event) {
+  if (event.pointerId !== activePointerId) return
+  finishPointer(event, false)
 }
 
 watch(
@@ -276,13 +369,15 @@ watch(
   (reduced) => {
     teardownObservers()
     stopLoop()
-    heldPointers.clear()
+    clearDragState()
     if (reduced) {
       period = 0
       position = 0
+      physicsState = createCruiseState()
       if (trackEl.value) trackEl.value.style.transform = ''
       return
     }
+    physicsState = createCruiseState()
     setupObservers()
     measurePeriod()
     syncMotion()
@@ -296,6 +391,7 @@ onMounted(() => {
   window.addEventListener('blur', onWindowBlur)
   window.addEventListener('resize', measurePeriod, { passive: true })
   if (prefersReducedMotion.value) return
+  physicsState = createCruiseState()
   setupObservers()
   measurePeriod()
   syncMotion()
@@ -304,7 +400,7 @@ onMounted(() => {
 onBeforeUnmount(() => {
   stopLoop()
   teardownObservers()
-  heldPointers.clear()
+  clearDragState()
   document.removeEventListener('visibilitychange', onVisibilityChange)
   window.removeEventListener('blur', onWindowBlur)
   window.removeEventListener('resize', measurePeriod)
@@ -316,12 +412,16 @@ onBeforeUnmount(() => {
   <section
     ref="rootEl"
     class="theme-carousel"
-    :class="{ 'theme-carousel--static': prefersReducedMotion }"
+    :class="{
+      'theme-carousel--static': prefersReducedMotion,
+      'theme-carousel--dragging': isDragging,
+    }"
     :aria-label="label"
     @pointerdown="onPointerDown"
-    @pointerup="onPointerEnd"
-    @pointercancel="onPointerEnd"
-    @pointerleave="onPointerEnd"
+    @pointermove="onPointerMove"
+    @pointerup="onPointerUp"
+    @pointercancel="onPointerCancel"
+    @lostpointercapture="onLostPointerCapture"
     @dragstart.prevent
   >
     <div class="tc-viewport" :class="{ 'tc-viewport--static': prefersReducedMotion }">
@@ -370,8 +470,6 @@ onBeforeUnmount(() => {
         </template>
       </ul>
     </div>
-
-    <p v-if="!prefersReducedMotion" class="tc-hint">Hold to pause</p>
   </section>
 </template>
 
@@ -406,7 +504,11 @@ onBeforeUnmount(() => {
   user-select: none;
   -webkit-user-select: none;
   -webkit-touch-callout: none;
-  cursor: default;
+  cursor: grab;
+}
+
+.theme-carousel--dragging .tc-viewport {
+  cursor: grabbing;
 }
 
 .tc-track {
@@ -510,26 +612,18 @@ onBeforeUnmount(() => {
   -webkit-user-drag: none;
 }
 
-.tc-hint {
-  margin: 2px 4px 0 0;
-  color: var(--tc-muted);
-  font-family: var(--tc-mono);
-  font-size: 0.62rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-align: right;
-  text-transform: uppercase;
-  user-select: none;
-  -webkit-user-select: none;
-}
-
 .tc-viewport--static {
-  overflow: visible;
+  box-sizing: border-box;
+  max-width: 1220px;
+  margin-inline: auto;
   padding-block: 0;
+  padding-inline: clamp(20px, 4vw, 40px);
+  overflow: visible;
   touch-action: auto;
   user-select: auto;
   -webkit-user-select: auto;
   -webkit-touch-callout: auto;
+  cursor: auto;
 }
 
 .tc-track--static {

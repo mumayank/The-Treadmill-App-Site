@@ -7,7 +7,8 @@
     "dev": "vite --host 0.0.0.0",
     "build": "vite build",
     "preview": "vite preview --host 0.0.0.0",
-    "verify": "node scripts/verify.mjs"
+    "test": "node --test scripts/theme-carousel-physics.test.mjs",
+    "verify": "node --test scripts/theme-carousel-physics.test.mjs && node scripts/verify.mjs"
   },
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "^5.3.2",

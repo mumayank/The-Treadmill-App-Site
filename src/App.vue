@@ -374,9 +374,9 @@ const themeShots = {
             <h2 id="themes-title">Eleven palettes. Light or dark.</h2>
             <p class="section-sub">Every theme, light and dark.</p>
           </div>
-
-          <ThemeCarousel :shots="themeShots" />
         </div>
+
+        <ThemeCarousel :shots="themeShots" />
       </section>
 
       <!-- Privacy and compatibility -->

@@ -14,6 +14,7 @@ Showcase site for Walk, an Android app for Bluetooth treadmills.
 ```bash
 npm install
 npm run dev
+npm test
 npm run build
 npm run verify
 ```
