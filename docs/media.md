@@ -1,6 +1,6 @@
 # Media assets
 
-Real Walk screens. Refreshed dashboard and theme stills come from Compose Preview renders; the remaining stills, clip, and poster were captured from an Android emulator with synthetic data.
+Real Walk screens. All stills and the poster come from current Compose Preview renders; the hero clip was captured from an Android emulator with synthetic data.
 
 All files sit under `public/media/`. The manifest is `public/media/manifest.json`. Paths there are relative to `public/`.
 
@@ -12,9 +12,9 @@ All files sit under `public/media/`. The manifest is `public/media/manifest.json
 | `dashboard.poster` | `media/dashboard-poster.webp` | Emulator capture | 720x1600, Dashboard dark, 00:17:54 |
 | `dashboard.light` / `.dark` | `media/dashboard-{light,dark}.webp` | Compose Preview | 1080x2400, Base theme, running session |
 | `theme.*.light` / `.dark` | `media/themes/theme-01..10-*.webp` | Compose Preview | 10 themes x 2 modes, 1080x2400, running session |
-| `dashboard.paused.*` | `media/dashboard-paused-{light,dark}.webp` | Emulator capture | 1080x2400, paused state |
-| `history.*` | `media/history-{light,dark}.webp` | Emulator capture | 1080x2400, 30 day view |
-| `summary.*` | `media/summary-{light,dark}.webp` | Emulator capture | 1080x2400 |
+| `dashboard.paused.*` | `media/dashboard-paused-{light,dark}.webp` | Compose Preview | 1080x2400, paused state |
+| `history.*` | `media/history-{light,dark}.webp` | Compose Preview | 1080x2400, one month view |
+| `summary.*` | `media/summary-{light,dark}.webp` | Compose Preview | 1080x2400 |
 
 Base light and dark are the `dashboard-*` files. The manifest `themes` array maps all 11 palettes. Refreshed stills were rendered from Compose Preview references at 1082x2402 and resized to 1080x2400.
 
@@ -23,7 +23,7 @@ Base light and dark are the `dashboard-*` files. The manifest `themes` array map
 - Real Walk screens and real app theme palettes.
 - Real app fonts, icons, and artwork.
 - Real Compose Preview renders from the current app source for the Base dashboard and the 10 non-Base themes.
-- Real Android emulator rendering for the paused, history, and summary captures, plus the clip and poster.
+- Real Compose Preview rendering for the paused, history, and summary stills and the poster, plus Android emulator rendering for the clip.
 - Real session timer behavior in the clip: continuous seconds wheel and tap-to-toggle between Descending and Ascending orders.
 
 ## What is fake
@@ -40,8 +40,8 @@ Base light and dark are the `dashboard-*` files. The manifest `themes` array map
 
 ## Capture notes
 
-- The Base dashboard and 10 non-Base theme stills were rendered from Compose Preview references in `composeApp/src/debug/screenshotTest/reference/app/treadcontrol/ui` and resized to 1080x2400 WebP at quality 92.
-- Paused, history, and summary stills were captured from a local debug build on an Android emulator, then exported with `adb exec-out screencap -p` and converted to WebP with `cwebp`.
+- All stills and the poster were rendered from Compose Preview references in `composeApp/src/debug/screenshotTest/reference/app/treadcontrol/ui` and resized to 1080x2400 WebP at quality 92, with the poster at 720x1600.
+- The hero clip was captured from a local debug build on an Android emulator, then exported with `adb exec-out screencap -p` and converted to WebP with `cwebp`.
 - The clip was recorded on the same emulator class. The emulator display was set to 720x1600 at 280 dpi, the same layout as 1080x2400 at 420 dpi, so the screen recorder could capture near 60 fps without dropped frames. The final clip is native 720x1600.
 - The debug-only capture harness mirrors `SessionRoute` and feeds `continuousLocalSeconds` into `SessionScreen`, starts timer order at Descending, and toggles order in memory with `SessionTimerPolicy.next` without persisting a preference.
 - Harness launch: `am start -n app.treadcontrol/.CaptureActivity --es screen session --ei theme 9 --ez night true --ei elapsed 2520 --ez scripted false --ed speed 5.4 --ed incline 2.5 --ei steps 812`.
@@ -70,7 +70,7 @@ ffmpeg -i raw.mp4 -map 0:v:0 -an -dn \
 ## Notes and gaps
 
 - Clip resolution is 720x1600 to stay under 1.5 MB. The clip and poster show the app before the 0.21 running header change.
-- Paused, history, and summary stills are emulator device captures and are not part of the 0.21 Compose Preview refresh.
+- The hero clip still shows the pre-0.21 running header and needs a fresh capture after the current UI pass is approved.
 - The paused capture is the in-app paused dashboard. The system overlay window was not captured.
 - History dates and times follow the emulator clock on capture day (2026-12-25). Compose Preview history entries are relative to render time.
 - No Bluetooth, treadmill, location, or personal data was used.
