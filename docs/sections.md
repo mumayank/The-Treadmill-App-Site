@@ -1,6 +1,6 @@
 # Showcase sections
 
-Section components in `src/components/` use scoped styles and follow the site theme tokens. Motion and media helpers (`ShowcaseVideo`, `DeviceFrame`, `ZoomCrop`) live in `docs/motion.md`; the continuous theme carousel is detailed in `docs/theme-carousel.md`.
+Section components in `src/components/` use scoped styles and follow the site theme tokens. Motion and media helpers (`ShowcaseVideo`, `DeviceFrame`) live in `docs/motion.md`; the continuous theme carousel is detailed in `docs/theme-carousel.md`.
 
 ## Theme tokens
 
@@ -74,22 +74,6 @@ Compact two-screen showcase for real History and Summary captures.
   dark-image="/shots/summary-dark.png"
 />
 ```
-
-## WhyStrip
-
-Single compact card with an icon, one heading, one supporting line, and a decorative footprints mark.
-
-### Props
-
-| Prop | Type | Default | Notes |
-| --- | --- | --- | --- |
-| `label` | `String` | `'Why Walk'` | Accessible name for the section. |
-
-### Behavior
-
-- Card heading is `One simple screen` with the line `See your walk and change speed or incline.`
-- One card at every width; the decorative mark hides below 640px.
-- Pointer hover tints the border; reduced motion disables the transition.
 
 ## PrivacySection
 

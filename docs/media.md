@@ -13,7 +13,7 @@ All files sit under `public/media/`. The manifest is `public/media/manifest.json
 | `dashboard.light` / `.dark` | `media/dashboard-{light,dark}.webp` | Compose Preview | 1080x2400, Base theme, running session |
 | `theme.*.light` / `.dark` | `media/themes/theme-01..10-*.webp` | Compose Preview | 10 themes x 2 modes, 1080x2400, running session |
 | `dashboard.paused.*` | `media/dashboard-paused-{light,dark}.webp` | Compose Preview | 1080x2400, paused state |
-| `history.*` | `media/history-{light,dark}.webp` | Compose Preview | 1080x2400, nine range filters |
+| `history.*` | `media/history-{light,dark}.webp` | Compose Preview | 1080x2400, nine range filters and a filled consistency calendar |
 | `summary.*` | `media/summary-{light,dark}.webp` | Compose Preview | 1080x2400, summary with Share bar |
 
 Base light and dark are the `dashboard-*` files. The manifest `themes` array maps all 11 palettes to their files.
@@ -30,7 +30,7 @@ Base light and dark are the `dashboard-*` files. The manifest `themes` array map
 - The clip starts with the timer at elapsed 2521 s, showing 17:59 remaining. A tap near 1.09 s switches to elapsed time at 42:02, counting up to 42:05. A second tap near 3.57 s returns to the countdown near 17:55, ending at 17:54 after elapsed 2526 s. The poster frame at 4.20 s also shows 17:54.
 - The clip hides system bars. Stills are edge to edge without a status bar.
 - The paused overlay is not captured. Paused stills show the in-app paused dashboard.
-- History dates are synthetic entries shown on the capture day. No personal data appears.
+- History dates and walk totals are synthetic entries spread across the last 12 weeks to fill the consistency calendar. No personal data appears.
 
 ## Capture notes
 
@@ -59,7 +59,7 @@ The poster is the raw frame at 5.00 s, which is 4.20 s after the trim, encoded w
 - Poster is 720x1600 WebP and matches the clip frame at 4.20 s.
 - Manifest bytes match the files on disk.
 - 11 light and 11 dark theme stills are present with unique images.
-- History stills show all nine range filters.
+- History stills show all nine range filters and a filled consistency calendar.
 - Summary stills show the full width Share bar at the bottom edge.
 
 ## Notes and gaps

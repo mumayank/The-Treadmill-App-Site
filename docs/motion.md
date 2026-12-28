@@ -1,11 +1,10 @@
 # Motion and media components
 
-Shared building blocks for app captures. All three read the site theme tokens
+Shared building blocks for app captures. Both read the site theme tokens
 with fallbacks, so light and dark mode work without component-level overrides.
 
 - `src/components/ShowcaseVideo.vue`
 - `src/components/DeviceFrame.vue`
-- `src/components/ZoomCrop.vue`
 - `src/composables/usePrefersReducedMotion.js`
 
 ## ShowcaseVideo
@@ -58,49 +57,12 @@ Slim generic phone shell around any slot. No brand marks, no browser chrome.
   `width: 100%; height: 100%; object-fit: cover; display: block` or an
   equivalent class.
 
-## ZoomCrop
-
-Focused closeup of one region of a screenshot. The same image is scaled and
-translated, never replaced by a pre-cropped asset.
-
-| Prop | Type | Default | Notes |
-|---|---|---|---|
-| `src` | `String` | required | Local screenshot |
-| `alt` | `String` | `''` | Short description |
-| `focusX` | `Number` | `0.5` | Source point across width, `0` left to `1` right |
-| `focusY` | `Number` | `0.5` | Source point down height, `0` top to `1` bottom |
-| `zoom` | `Number` | `1.5` | `1` to `3`, relative to a cover crop |
-| `ratio` | `String \| Number` | `'4 / 3'` | Container aspect ratio; `'auto'` needs a sized parent |
-| `reveal` | `Boolean` | `false` | Scroll-linked entrance zoom |
-
-Details:
-
-- `focusX` and `focusY` are fractions of the source image. The layout keeps
-  that point centered when the zoom allows and clamps at the frame edges, so
-  the container is always fully covered by the image. At `zoom` 1 the focus
-  values pan the cover crop toward the selected edge.
-- Zoom is capped two ways: the prop tops out at 3, and the rendered scale never
-  passes 3x the source pixels, measured against the container size and
-  `naturalWidth` / `naturalHeight`. On resize the cap is recomputed.
-- Before load, the image shows a centered cover fallback; once loaded, the
-  focus and zoom layout takes over with no layout shift.
-- `reveal` runs one GSAP ScrollTrigger tween on an inner stage: scale `1.05` to
-  `1`, scrub `0.5`, trigger start `top 88%`, end `top 48%`. The image transform
-  stays owned by the component, the stage transform stays owned by GSAP.
-- Under `prefers-reduced-motion: reduce` the reveal tween is never created, or
-  is killed and cleared if the setting flips. The static crop is unchanged.
-- Decorative alt text is allowed with `alt=""`; pass a short phrase when the
-  closeup carries meaning.
-
-CSS variables: `--zc-radius` (default `22px`), `--zc-bg` (default `var(--paper-2)`).
-
 ## Example usage
 
 ```vue
 <script setup>
 import DeviceFrame from './components/DeviceFrame.vue'
 import ShowcaseVideo from './components/ShowcaseVideo.vue'
-import ZoomCrop from './components/ZoomCrop.vue'
 </script>
 
 <template>
@@ -111,26 +73,6 @@ import ZoomCrop from './components/ZoomCrop.vue'
       label="Live run demo"
     />
   </DeviceFrame>
-
-  <ZoomCrop
-    src="/media/speed-controls.webp"
-    alt="Speed controls closeup"
-    :focus-x="0.72"
-    :focus-y="0.34"
-    :zoom="1.8"
-    ratio="1 / 1"
-    reveal
-  />
-
-  <ZoomCrop
-    class="detail-card"
-    src="/media/pause-control.webp"
-    alt="Floating pause closeup"
-    :focus-x="0.5"
-    :focus-y="0.82"
-    :zoom="2"
-    ratio="4 / 3"
-  />
 </template>
 
 <style scoped>
@@ -138,16 +80,13 @@ import ZoomCrop from './components/ZoomCrop.vue'
   max-width: 320px;
 }
 
-.detail-card {
-  --zc-radius: 28px;
-}
 </style>
 ```
 
 ## Theme and motion notes
 
-- Token reads: `--deep` (video and dark screen surfaces), `--paper-2` (crop
-  placeholder and light screen surface), `--line` (device hairline). Each has a
+- Token reads: `--deep` (video and dark screen surfaces), `--paper-2` (light
+  screen surface), `--line` (device hairline). Each has a
   literal fallback matching the light palette, and the shell theme redefines
   the tokens per mode, so components follow the header toggle with no extra
   wiring.

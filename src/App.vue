@@ -8,8 +8,6 @@ import ShowcaseVideo from './components/ShowcaseVideo.vue'
 import SiteFooter from './components/SiteFooter.vue'
 import SiteHeader from './components/SiteHeader.vue'
 import ThemeCarousel from './components/ThemeCarousel.vue'
-import WhyStrip from './components/WhyStrip.vue'
-import ZoomCrop from './components/ZoomCrop.vue'
 
 const STORAGE_KEY = 'walk-theme'
 const THEME_COLORS = { light: '#f6f2ea', dark: '#0b1119' }
@@ -261,52 +259,6 @@ const themeShots = {
                   </figure>
                 </div>
               </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Features -->
-      <section id="features" class="section section-features" aria-labelledby="features-title">
-        <div class="container">
-          <div class="section-head">
-            <p class="eyebrow">Features</p>
-            <h2 id="features-title">Built for the walk.</h2>
-            <p class="section-sub">Glance, tap, keep going.</p>
-          </div>
-
-          <WhyStrip label="Why Walk" />
-
-          <div class="row g-4 zoom-pair">
-            <div class="col-md-6">
-              <figure class="zoom-card">
-                <ZoomCrop
-                  class="zoom-crop-card"
-                  :src="media.dashboardLight"
-                  alt="Speed and incline controls closeup"
-                  :focus-x="0.5"
-                  :focus-y="0.635"
-                  :zoom="1.25"
-                  ratio="4 / 3"
-                  reveal
-                />
-                <figcaption>Speed and incline</figcaption>
-              </figure>
-            </div>
-            <div class="col-md-6">
-              <figure class="zoom-card">
-                <ZoomCrop
-                  class="zoom-crop-card"
-                  :src="media.dashboardDark"
-                  alt="Pause button closeup"
-                  :focus-x="0.59"
-                  :focus-y="0.85"
-                  :zoom="1.6"
-                  ratio="4 / 3"
-                  reveal
-                />
-                <figcaption>One-tap pause</figcaption>
-              </figure>
             </div>
           </div>
         </div>

@@ -666,48 +666,6 @@ button {
 }
 
 /* ------------------------------------------------------------------
-   Features
------------------------------------------------------------------- */
-.section-features {
-  border-top: 1px solid var(--line);
-}
-
-.zoom-pair {
-  margin-top: clamp(20px, 3vw, 32px);
-}
-
-.zoom-card {
-  margin: 0;
-}
-
-.zoom-crop-card {
-  --zc-radius: 24px;
-}
-
-.zoom-card figcaption,
-.summary-device figcaption {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 10px;
-  color: var(--ink-soft);
-  font-family: var(--mono);
-  font-size: 0.66rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.zoom-card figcaption::before {
-  content: '';
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--blue-ink);
-  flex: 0 0 auto;
-}
-
-/* ------------------------------------------------------------------
    Live (dark section)
 ------------------------------------------------------------------ */
 .section-live {
@@ -810,6 +768,19 @@ section.section-themes .rail-head {
 /* ------------------------------------------------------------------
    History and summary
 ------------------------------------------------------------------ */
+.summary-device figcaption {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  color: var(--ink-soft);
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
 .section-history {
   border-block: 1px solid var(--line);
   background: var(--paper-2);
