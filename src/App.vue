@@ -220,7 +220,7 @@ const themeShots = {
                 light-label="History light"
                 dark-label="History dark"
                 heading="All walks, one view."
-                line="Calendars, totals, and past sessions."
+                line="Filter by nine date ranges."
               />
             </div>
 
@@ -228,7 +228,7 @@ const themeShots = {
               <div class="summary-block">
                 <p class="eyebrow">Summary</p>
                 <h3 class="summary-title">Share the win.</h3>
-                <p class="summary-line">A clean recap of every walk.</p>
+                <p class="summary-line">Every walk, ready to share.</p>
 
                 <div class="summary-devices">
                   <figure class="summary-device">

@@ -1,6 +1,6 @@
 # Media assets
 
-Real Walk screens. All stills and the poster come from current Compose Preview renders; the hero clip was captured from an Android emulator with synthetic data.
+Real Walk screens. Stills come from current Compose Preview renders. The hero clip and its poster come from the current 0.24 debug build on a disposable Android emulator with synthetic data.
 
 All files sit under `public/media/`. The manifest is `public/media/manifest.json`. Paths there are relative to `public/`.
 
@@ -8,69 +8,63 @@ All files sit under `public/media/`. The manifest is `public/media/manifest.json
 
 | Key | File | Source | Size |
 | --- | --- | --- | --- |
-| `dashboard.clip` | `media/dashboard-clip.mp4` | Emulator capture | 207 KB, 720x1600, H.264, yuv420p, 30 fps, 4.47 s, silent, Dashboard dark |
-| `dashboard.poster` | `media/dashboard-poster.webp` | Emulator capture | 720x1600, Dashboard dark, 00:17:54 |
+| `dashboard.clip` | `media/dashboard-clip.mp4` | Emulator capture | 102 KB, 720x1600, H.264 High, yuv420p, 30 fps, 4.5 s, silent, Dashboard dark |
+| `dashboard.poster` | `media/dashboard-poster.webp` | Clip frame at 4.20 s | 720x1600, Dashboard dark, 00:17:54 |
 | `dashboard.light` / `.dark` | `media/dashboard-{light,dark}.webp` | Compose Preview | 1080x2400, Base theme, running session |
 | `theme.*.light` / `.dark` | `media/themes/theme-01..10-*.webp` | Compose Preview | 10 themes x 2 modes, 1080x2400, running session |
 | `dashboard.paused.*` | `media/dashboard-paused-{light,dark}.webp` | Compose Preview | 1080x2400, paused state |
-| `history.*` | `media/history-{light,dark}.webp` | Compose Preview | 1080x2400, one month view |
-| `summary.*` | `media/summary-{light,dark}.webp` | Compose Preview | 1080x2400 |
+| `history.*` | `media/history-{light,dark}.webp` | Compose Preview | 1080x2400, nine range filters |
+| `summary.*` | `media/summary-{light,dark}.webp` | Compose Preview | 1080x2400, summary with Share bar |
 
-Base light and dark are the `dashboard-*` files. The manifest `themes` array maps all 11 palettes. Refreshed stills were rendered from Compose Preview references at 1082x2402 and resized to 1080x2400.
+Base light and dark are the `dashboard-*` files. The manifest `themes` array maps all 11 palettes to their files.
 
 ## What is real
 
-- Real Walk screens and real app theme palettes.
-- Real app fonts, icons, and artwork.
-- Real Compose Preview renders from the current app source for the Base dashboard and the 10 non-Base themes.
-- Real Compose Preview rendering for the paused, history, and summary stills and the poster, plus Android emulator rendering for the clip.
-- Real session timer behavior in the clip: continuous seconds wheel and tap-to-toggle between Descending and Ascending orders.
+- Stills are renders of the current app UI at regular font scale. Theme stills use the app's preview palettes.
+- The clip and poster are captured from the current `SessionScreen` through the real `SessionRoute` countdown clock in a debug `CaptureActivity`.
+- Timer order taps are real touches on the timer header.
 
 ## What is fake
 
-- Treadmill status is synthetic in every asset.
-- Compose Preview stills (Base dashboard and 10 theme pairs) show a running session with elapsed 372 s, countdown 53:48 of 60 minutes, 5.4 km/h, 2.5% incline, 1234.5 m, 812 steps, 47 kcal, and device Treadmill-UM-0417AA.
-- Paused device captures show 42:00 and 812 steps.
-- History device captures have 23 synthetic entries. Summary device captures use 42:00, 4.52 km, 5120 steps, 268 kcal, and 6.4 km/h.
-- Clip starts at session elapsed 2521 in Descending order, showing the one hour goal countdown near 00:17:59. Seconds roll continuously on every frame and the status values stay constant.
-- Clip timeline: 0.0 to about 0.95 s Descending 00:17:59 to 00:17:58; tap at about 0.95 s switches to Ascending, elapsed 00:42:02 to 00:42:04; tap at about 2.9 s switches back to Descending, 00:17:55 to 00:17:54; clip ends at visible 00:17:54 (elapsed field 2526 s).
-- Poster is the clip frame at 4.2 s showing Descending timer 00:17:54, speed 5.4, incline 2.5, 812 steps.
-- Manifest elapsed and display fields match the clip timers.
-- Emulator device captures show the demo mode status bar (12:00, full bars, 100% battery). It is not app UI. Compose Preview renders show only the app UI. The clip hides system bars and fills the frame edge to edge.
+- Treadmill data is synthetic: connected and running, 5.4 km/h, 2.5% incline, 1234.5 m, 812 steps, 47 calories, `Treadmill-UM-0417AA`.
+- The clip starts with the timer at elapsed 2521 s, showing 17:59 remaining. A tap near 1.09 s switches to elapsed time at 42:02, counting up to 42:05. A second tap near 3.57 s returns to the countdown near 17:55, ending at 17:54 after elapsed 2526 s. The poster frame at 4.20 s also shows 17:54.
+- The clip hides system bars. Stills are edge to edge without a status bar.
+- The paused overlay is not captured. Paused stills show the in-app paused dashboard.
+- History dates are synthetic entries shown on the capture day. No personal data appears.
 
 ## Capture notes
 
-- All stills and the poster were rendered from Compose Preview references in `composeApp/src/debug/screenshotTest/reference/app/treadcontrol/ui` and resized to 1080x2400 WebP at quality 92, with the poster at 720x1600.
-- The hero clip was captured from a local debug build on an Android emulator, then exported with `adb exec-out screencap -p` and converted to WebP with `cwebp`.
-- The clip was recorded on the same emulator class. The emulator display was set to 720x1600 at 280 dpi, the same layout as 1080x2400 at 420 dpi, so the screen recorder could capture near 60 fps without dropped frames. The final clip is native 720x1600.
-- The debug-only capture harness mirrors `SessionRoute` and feeds `continuousLocalSeconds` into `SessionScreen`, starts timer order at Descending, and toggles order in memory with `SessionTimerPolicy.next` without persisting a preference.
-- Harness launch: `am start -n app.treadcontrol/.CaptureActivity --es screen session --ei theme 9 --ez night true --ei elapsed 2520 --ez scripted false --ed speed 5.4 --ed incline 2.5 --ei steps 812`.
-- System bars were hidden through the debug harness immersive mode. Timer taps were real touch input on the top timer display; the emulator show touches overlay was not captured by screenrecord, so the visible pressed scale and the timer order crossfade carry the tap.
-- The continuous seconds tens wheel renders an unambiguous tens digit only in the early half of each ten second cycle in Ascending order and the late half in Descending order. The clip window stays inside the overlapping clear span so every visible digit matches the elapsed time in both orders. That is why the clip is 4.47 s.
-- Raw capture was trimmed, then resampled to 30 fps from the near 60 fps emulator recording. Every consecutive frame changes in the timer area with no duplicate holds.
-- Encode step for the clip:
+Stills come from Compose Preview references at 1082x2402, around the 412x915 dp preview layout. They are resized to 1080x2400 WebP q92. Base uses `T01BaseLight` and `T01BaseDark`; themes use `T02Editorial` through `T11Hud`; paused uses `S8SessionPaused` and `S22SessionPausedDark`; history uses `TH6HistoryLight` and `TH6HistoryDark`; summary uses `SM1SummaryPopulated` and `SM6SummaryDark`.
 
-```sh
-ffmpeg -i raw.mp4 -map 0:v:0 -an -dn \
-  -vf "trim=start=0.30:end=4.75,setpts=PTS-STARTPTS,fps=30" \
-  -r 30 -c:v libx264 -preset slow -crf 18 -profile:v high -level 4.0 -movflags +faststart dashboard-clip.mp4
+The clip was recorded on a disposable emulator at 720x1600 and 280 dpi, the same layout as 1080x2400 at 420 dpi. A temporary debug-only `CaptureActivity` rendered `SessionScreen` inside `SessionRoute` with synthetic running status and the Dashboard palette in dark mode. Launch:
+
+```bash
+am start -n app.treadcontrol/.CaptureActivity --ei elapsed 2518 --ei theme 9 --ez night true
 ```
 
-- Poster was extracted from the same raw capture at 4.50 s (4.20 s in the trimmed clip) and converted with `cwebp -q 86 -m 6`.
+The emulator was captured with `screenrecord --size 720x1600 --bit-rate 12000000 --time-limit 6`. Two taps were sent at the timer header (360, 290). The raw recording started around the countdown roll boundary; frames were trimmed from raw 0.80 s for 4.47 s, resampled to 30 fps, and encoded:
+
+```bash
+ffmpeg -ss 0.80 -t 4.47 -i raw.mp4 -map 0:v:0 -an -dn \
+  -vf "setpts=PTS-STARTPTS,fps=30" -r 30 \
+  -c:v libx264 -preset slow -crf 18 -profile:v high -level 4.0 \
+  -pix_fmt yuv420p -movflags +faststart dashboard-clip.mp4
+```
+
+The poster is the raw frame at 5.00 s, which is 4.20 s after the trim, encoded with `cwebp -q 86 -m 6` at 720x1600. The temporary capture harness was removed after capture and never entered main.
 
 ## Checks
 
-- Every file listed in the manifest exists and its byte size is recorded.
-- Clip check: 720x1600, H.264 High, yuv420p, 30 fps, 4.47 s (134 frames), one video stream, no audio, fast start enabled.
-- Timer frame check: all 133 consecutive frame pairs differ in the timer area, minimum luma difference 0.31, zero duplicate holds.
-- All 11 light and 11 dark theme renders use their own palette.
-- Palette check: each Compose Preview theme render matches its app palette values.
-- All 20 non-Base theme files have unique SHA-256 hashes.
+- Clip is 720x1600 H.264 High, yuv420p, 30 fps, 4.5 s, 135 frames, one video stream, no audio, faststart.
+- Poster is 720x1600 WebP and matches the clip frame at 4.20 s.
+- Manifest bytes match the files on disk.
+- 11 light and 11 dark theme stills are present with unique images.
+- History stills show all nine range filters.
+- Summary stills show the full width Share bar at the bottom edge.
 
 ## Notes and gaps
 
-- Clip resolution is 720x1600 to stay under 1.5 MB. The clip and poster show the app before the 0.21 running header change.
-- The hero clip still shows the pre-0.21 running header and needs a fresh capture after the current UI pass is approved.
-- The paused capture is the in-app paused dashboard. The system overlay window was not captured.
-- History dates and times follow the emulator clock on capture day (2026-12-25). Compose Preview history entries are relative to render time.
-- No Bluetooth, treadmill, location, or personal data was used.
+- The clip is 720x1600 portrait to keep the file small while matching the phone layout.
+- The paused overlay is not captured in video or stills.
+- History dates reflect the capture day.
+- No personal treadmill data, account, or device identifiers appear.

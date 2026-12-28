@@ -18,6 +18,7 @@ import walkMark from '../assets/walk-mark.svg'
 
         <p class="footer-meta">
           <span>&copy; 2026</span>
+          <span>Version 0.24</span>
           <a class="footer-top" href="#top">
             Top
             <ArrowUp :size="14" aria-hidden="true" />
