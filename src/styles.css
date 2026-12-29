@@ -831,6 +831,13 @@ section.section-history .history-head {
 }
 
 /* ------------------------------------------------------------------
+   Terms
+------------------------------------------------------------------ */
+.section-terms {
+  padding-bottom: clamp(28px, 4vw, 48px);
+}
+
+/* ------------------------------------------------------------------
    Download
 ------------------------------------------------------------------ */
 .section-download {
@@ -921,7 +928,8 @@ section.section-history .history-head {
   text-transform: uppercase;
 }
 
-.footer-top {
+.footer-top,
+.footer-link {
   display: inline-flex;
   align-items: center;
   gap: 5px;
@@ -932,7 +940,8 @@ section.section-history .history-head {
   transition: color 0.2s ease;
 }
 
-.footer-top:hover {
+.footer-top:hover,
+.footer-link:hover {
   color: var(--blue-ink);
 }
 

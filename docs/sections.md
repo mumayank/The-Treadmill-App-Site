@@ -93,6 +93,16 @@ Single column privacy card with four icon facts and one compatibility row.
 - Icon tiles use local accent and blue tokens.
 - No legal or formal copy.
 
+## TermsSection
+
+Single column card with six friendly promises about data, sharing, updates, Health Connect, and safe treadmill use.
+
+### Behavior
+
+- Anchors at `#tnc`; App.vue scrolls to the section when the page opens with that hash.
+- Rendered copy stays short, plain, and free of legal boilerplate.
+- Icon tiles alternate local accent and blue tokens.
+
 ## Integration notes
 
 - Import from `src/components/` and drop into the relevant page sections.

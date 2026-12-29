@@ -7,6 +7,7 @@ import PrivacySection from './components/PrivacySection.vue'
 import ShowcaseVideo from './components/ShowcaseVideo.vue'
 import SiteFooter from './components/SiteFooter.vue'
 import SiteHeader from './components/SiteHeader.vue'
+import TermsSection from './components/TermsSection.vue'
 import ThemeCarousel from './components/ThemeCarousel.vue'
 
 const STORAGE_KEY = 'walk-theme'
@@ -60,7 +61,16 @@ function handleSystemChange(event) {
   setTheme(event.matches ? 'dark' : 'light', false)
 }
 
+function scrollToInitialHash() {
+  const id = decodeURIComponent(window.location.hash.slice(1))
+  if (!id) return
+  requestAnimationFrame(() => {
+    document.getElementById(id)?.scrollIntoView({ block: 'start' })
+  })
+}
+
 onMounted(() => {
+  scrollToInitialHash()
   if (!window.matchMedia) return
   colorSchemeQuery = window.matchMedia('(prefers-color-scheme: dark)')
   colorSchemeQuery.addEventListener?.('change', handleSystemChange)
@@ -341,6 +351,19 @@ const themeShots = {
           </div>
 
           <PrivacySection eyebrow="Private by default" heading="Your walks stay yours." />
+        </div>
+      </section>
+
+      <!-- Terms and fair use -->
+      <section id="tnc" class="section section-terms" aria-labelledby="tnc-title">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">Terms</p>
+            <h2 id="tnc-title">Fair terms, plain words.</h2>
+            <p class="section-sub">A few simple promises, nothing hidden.</p>
+          </div>
+
+          <TermsSection />
         </div>
       </section>
 

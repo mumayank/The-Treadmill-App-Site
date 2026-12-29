@@ -28,6 +28,7 @@ defineEmits(['toggle-theme'])
             <a href="#live">Live</a>
             <a href="#themes">Themes</a>
             <a href="#privacy">Privacy</a>
+            <a href="#tnc">Terms</a>
           </div>
           <button
             type="button"
