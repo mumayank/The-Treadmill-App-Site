@@ -10,7 +10,7 @@ Walk talks like a friend who made a treadmill app. Short, warm, plain words.
 - No paragraphs. One idea per line.
 - Product name is Walk. The future APK artifact stays `apk/tread-control.apk`.
 - Compatibility line stays exact: "Works with treadmills that speak FTMS, WiLink, or KingSmith."
-- Privacy stays tiny: local walks, no account, ads or tracking, Bluetooth only for the treadmill, internet only for updates.
+- Privacy stays tiny: local walks, no account, ads or tracking, Bluetooth only for the treadmill, internet for updates and license checks.
 - CTA reads "Android APK, coming out in a few hours." until `apk/tread-control.apk` ships.
 - No legal boilerplate or brand-relationship wording.
 - No em dashes or en dashes. Use a hyphen or rewrite.

@@ -3,9 +3,9 @@ import { CloudOff, Heart, RefreshCw, Share2, ShieldCheck, Smartphone } from 'luc
 
 const promises = [
   { icon: ShieldCheck, text: 'Walk collects no personal data, and walks stay on this phone.' },
-  { icon: Share2, text: 'Nothing leaves unless you share or export it.' },
+  { icon: Share2, text: 'Walks stay here unless you share or export them.' },
   { icon: CloudOff, text: 'No account, no ads, no tracking.' },
-  { icon: RefreshCw, text: 'The internet is only for app updates.' },
+  { icon: RefreshCw, text: 'The internet is for updates and license checks.' },
   { icon: Heart, text: 'Health Connect is optional and off until you connect.' },
   { icon: Smartphone, text: 'Use your treadmill safely and keep its safety key close.' },
 ]

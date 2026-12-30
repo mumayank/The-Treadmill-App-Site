@@ -10,7 +10,7 @@ const facts = [
   { icon: ShieldCheck, text: 'Walks and history stay on your phone.' },
   { icon: UserX, text: 'No account, no ads, no tracking.' },
   { icon: Bluetooth, text: 'Bluetooth only talks to your treadmill.' },
-  { icon: RefreshCw, text: 'Internet is only for app updates.' },
+  { icon: RefreshCw, text: 'Internet is for updates and license checks.' },
 ]
 </script>
 
