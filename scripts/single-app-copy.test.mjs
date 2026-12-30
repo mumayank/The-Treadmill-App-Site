@@ -19,6 +19,15 @@ test('single-app copy guard rejects tier, lock, and billing wording', () => {
     'Premium tools.',
     'Premium plan.',
     'Price stays low.',
+    'Try the free-version.',
+    'Free-of-charge walks.',
+    'Choose the free-plan option.',
+    'Paid-app extras.',
+    'Try before you buy.',
+    'Pay once, walk forever.',
+    'One-time payment only.',
+    'Billed monthly.',
+    'Subscribers only.',
   ]
   for (const sample of samples) {
     assert.ok(singleAppCopyViolations(sample).length > 0, `missed: ${sample}`)
