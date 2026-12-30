@@ -121,6 +121,13 @@ const bannedCopy = [
   [/\bno guarantee[ds]?\b/i, 'guarantee wording'],
   [/\bWalkingPad\b/i, 'other brand mention'],
 ]
+const singleAppCopy = [
+  [/\b(?:free|paid)\b/i, 'free or paid version wording'],
+  [/\b(?:premium|pro)\b/i, 'premium tier wording'],
+  [/\bpaywalls?\b/i, 'paywall wording'],
+  [/\b(?:subscriptions?|trials?)\b/i, 'subscription or trial wording'],
+  [/\b(?:pricing|prices?)\b/i, 'pricing wording'],
+]
 const trackerPattern = /google-analytics|googletagmanager|\bgtag\(|plausible\.io|posthog|mixpanel|hotjar|clarity\.ms|facebook\.net|sentry|matomo|segment\.(?:io|com)|umami|amplitude|fullstory|doubleclick|googlesyndication|adsbygoogle|statcounter/i
 const networkCallPattern = /\bfetch\s*\(|XMLHttpRequest|new WebSocket|sendBeacon\b/
 const remoteHttp = /https?:\/\//i
@@ -158,6 +165,15 @@ for (const file of scanned) {
     scanLines(file, content, (line) => pattern.test(line), label)
   }
   scanLines(file, content, (line) => trackerPattern.test(line), 'tracker or analytics reference')
+}
+
+// Website and terms present one complete app. Tier wording stays out of rendered copy.
+for (const file of ['index.html', ...srcFiles.filter((item) => item.endsWith('.vue'))]) {
+  if (!existsSync(join(root, file))) continue
+  const content = read(file)
+  for (const [pattern, label] of singleAppCopy) {
+    scanLines(file, content, (line) => pattern.test(line), label)
+  }
 }
 
 for (const file of scanned) {

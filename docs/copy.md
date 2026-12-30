@@ -11,6 +11,7 @@ Walk talks like a friend who made a treadmill app. Short, warm, plain words.
 - Product name is Walk. The future APK artifact stays `apk/tread-control.apk`.
 - Compatibility line stays exact: "Works with treadmills that speak FTMS, WiLink, or KingSmith."
 - Privacy stays tiny: local walks, no account, ads or tracking, Bluetooth only for the treadmill, internet for updates and license checks.
+- Website and terms present one complete app. Never mention free or paid versions, tiers, feature locks, trials, subscriptions, paywalls, or pricing. Show all features as part of Walk; the paywall appears only inside the app when a non-core feature is used.
 - CTA reads "Android APK, coming out in a few hours." until `apk/tread-control.apk` ships.
 - No legal boilerplate or brand-relationship wording.
 - No em dashes or en dashes. Use a hyphen or rewrite.
@@ -21,7 +22,7 @@ Walk talks like a friend who made a treadmill app. Short, warm, plain words.
 - Rendered page copy is in `src/App.vue` and implements these limits: short headlines, one supporting line per section, and short labels. Section components under `src/components/` follow the same limits.
 - Head metadata copy lives in `index.html`: title "Walk | Your treadmill, on your phone" and description "Your treadmill, on your phone. Speed, incline, steps, and tap-to-adjust control on Android."
 - The social card `public/og.png` carries the Walk name and icon, the headline, tagline, exact compatibility line and CTA "Android APK, coming out in a few hours."
-- There is no separate copy data module. Rules here are canonical. `scripts/verify.mjs` enforces what static checks can cover: heading limits on static markup and heading strings in `.vue` files, the exact compatibility line, banned wording, dashes and remote assets.
+- There is no separate copy data module. Rules here are canonical. `scripts/verify.mjs` enforces what static checks can cover: heading limits on static markup and heading strings in `.vue` files, the exact compatibility line, banned wording, free, paid, tier and paywall wording, dashes and remote assets.
 
 ## What is in place
 
