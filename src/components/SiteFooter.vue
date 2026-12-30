@@ -18,7 +18,7 @@ import walkMark from '../assets/walk-mark.svg'
 
         <p class="footer-meta">
           <span>&copy; 2026</span>
-          <span>Version 0.33</span>
+          <span>Version 0.34</span>
           <a class="footer-link" href="#tnc">Terms</a>
           <a class="footer-top" href="#top">
             Top
