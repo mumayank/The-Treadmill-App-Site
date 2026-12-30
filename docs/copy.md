@@ -11,7 +11,7 @@ Walk talks like a friend who made a treadmill app. Short, warm, plain words.
 - Product name is Walk. The future APK artifact stays `apk/tread-control.apk`.
 - Compatibility line stays exact: "Works with treadmills that speak FTMS, WiLink, or KingSmith."
 - Privacy stays tiny: local walks, no account, ads or tracking, Bluetooth only for the treadmill, internet for updates and license checks.
-- Website and terms present one complete app. Never mention free or paid versions, tiers, feature locks, trials, subscriptions, paywalls, or pricing. Show all features as part of Walk; the paywall appears only inside the app when a non-core feature is used.
+- Website and terms present one complete app. Never mention free or paid versions, tiers, feature locks, trials, subscriptions, paywalls, or pricing. Show all features as part of Walk; the paywall appears only inside the app when the user reaches a non-core feature.
 - CTA reads "Android APK, coming out in a few hours." until `apk/tread-control.apk` ships.
 - No legal boilerplate or brand-relationship wording.
 - No em dashes or en dashes. Use a hyphen or rewrite.

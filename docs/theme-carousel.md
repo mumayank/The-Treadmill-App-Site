@@ -76,7 +76,7 @@ All 22 captures are 1080 x 2400. Images carry honest `width` and `height`, descr
 
 ## Tests
 
-`npm test` runs the dependency-free Node tests in `scripts/theme-carousel-physics.test.mjs`. `npm run verify` runs those tests before the copy, asset, and build checks.
+`npm test` runs the dependency-free Node tests in `scripts/theme-carousel-physics.test.mjs` and `scripts/single-app-copy.test.mjs`. `npm run verify` runs those tests before the copy, asset, and build checks.
 
 ## Styling
 
