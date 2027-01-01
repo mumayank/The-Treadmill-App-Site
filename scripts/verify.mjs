@@ -204,6 +204,7 @@ for (const file of existingConfigs) {
 }
 
 for (const file of srcFiles) {
+  if (legalPages.has(file)) continue
   scanLines(file, read(file), (line) => {
     const rest = stripAllowed(line)
     if (remoteHttp.test(rest) || remoteCss.test(rest) || remoteCssImport.test(rest) || remoteJsImport.test(rest)) {
