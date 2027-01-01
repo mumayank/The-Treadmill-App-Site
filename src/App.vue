@@ -196,10 +196,10 @@ const themeShots = {
 
           <div class="hero-cta">
             <div class="hero-actions">
-              <button type="button" class="cta-button" disabled>
+              <a class="cta-button" href="https://play.google.com/store/apps/details?id=app.treadcontrol" target="_blank" rel="noopener">
                 <Download :size="18" aria-hidden="true" />
-                Android APK, coming out in a few hours.
-              </button>
+                Get Walk on Google Play.
+              </a>
             </div>
             <p class="compat-line">
               <Bluetooth :size="15" aria-hidden="true" />
@@ -388,11 +388,11 @@ const themeShots = {
 
             <p class="eyebrow">Android</p>
             <h2 id="download-title">Almost in your pocket.</h2>
-            <p class="download-sub">No signup, no waitlist. Just one APK.</p>
-            <button type="button" class="cta-button" disabled>
+            <p class="download-sub">No signup, no waitlist. Just one app.</p>
+            <a class="cta-button" href="https://play.google.com/store/apps/details?id=app.treadcontrol" target="_blank" rel="noopener">
               <Download :size="18" aria-hidden="true" />
-              Android APK, coming out in a few hours.
-            </button>
+              Get Walk on Google Play.
+            </a>
             <p class="download-meta">Android 8.0 and up</p>
           </div>
         </div>

@@ -39,9 +39,9 @@ test('single-app copy guard allows ordinary product copy', () => {
     'Hands-free walking stays private.',
     'Works with treadmills that speak FTMS, WiLink, or KingSmith.',
     'No account, no ads, no tracking.',
-    'The internet is for updates and license checks.',
+    'No internet permission. Bluetooth only for the treadmill.',
     'Your walks stay yours.',
-    'Android APK, coming out in a few hours.',
+    'Get Walk on Google Play.',
   ]
   for (const sample of samples) {
     assert.deepEqual(singleAppCopyViolations(sample), [], `false positive: ${sample}`)

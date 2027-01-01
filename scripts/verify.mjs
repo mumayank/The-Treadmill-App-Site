@@ -10,7 +10,10 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const siteUrl = 'https://mumayank.github.io/The-Treadmill-App-Site/'
 const sitePath = new URL(siteUrl).pathname
 const brandName = 'Walk'
-const cta = 'Android APK, coming out in a few hours.'
+const cta = 'Get Walk on Google Play.'
+const playUrl = 'https://play.google.com/store/apps/details?id=app.treadcontrol'
+const stripPlayUrl = (text) => text.split(playUrl).join('')
+const stripPlayAndAllowedApk = (text) => stripAllowedApkPath(stripPlayUrl(text))
 const compatibility = 'Works with treadmills that speak FTMS, WiLink, or KingSmith.'
 const legacyAppHash = 'c4226590b6eec557b35827eb7d77c72d401d62ca8f589b289ffd7f2797533ebe'
 const rootCopyFiles = ['index.html', 'README.md', 'AGENTS.md']
@@ -186,7 +189,7 @@ if (existsSync(join(root, 'src/App.vue')) && !read('src/App.vue').includes(compa
 
 for (const file of rootCopyFiles.filter((file) => file !== 'index.html').concat(docsFiles)) {
   if (!existsSync(join(root, file))) continue
-  scanLines(file, read(file), (line) => remoteHttp.test(stripAllowed(line)), 'remote URL outside site metadata')
+  scanLines(file, read(file), (line) => remoteHttp.test(stripPlayUrl(stripAllowed(line))), 'remote URL outside site metadata')
 }
 
 for (const file of publicFiles) {
@@ -206,7 +209,7 @@ for (const file of existingConfigs) {
 for (const file of srcFiles) {
   if (legalPages.has(file)) continue
   scanLines(file, read(file), (line) => {
-    const rest = stripAllowed(line)
+    const rest = stripPlayUrl(stripAllowed(line))
     if (remoteHttp.test(rest) || remoteCss.test(rest) || remoteCssImport.test(rest) || remoteJsImport.test(rest)) {
       return 'external URL or import'
     }
@@ -262,17 +265,17 @@ for (const file of legacyCopyFiles) {
     continue
   }
   const content = read(file)
-  scanLines(file, content, (line) => legacyBrandPattern.test(stripAllowedApkPath(line)), 'legacy brand name; use Walk')
-  scanLines(file, content, (line) => legacyComingSoonPattern.test(stripAllowedApkPath(line)), `legacy CTA wording; use "${cta}"`)
+  scanLines(file, content, (line) => legacyBrandPattern.test(stripPlayAndAllowedApk(line)), 'legacy brand name; use Walk')
+  scanLines(file, content, (line) => legacyComingSoonPattern.test(stripPlayAndAllowedApk(line)), `legacy CTA wording; use "${cta}"`)
 }
 
 if (existsSync(join(root, 'src/App.vue'))) {
   const app = read('src/App.vue')
-  const buttons = [...app.matchAll(/<button\b[^>]*class="cta-button"[^>]*>[\s\S]*?<\/button>/g)]
-  if (buttons.length < 2) errors.push('src/App.vue must keep both download CTA buttons')
-  buttons.forEach((match, index) => {
-    if (!/\bdisabled\b/.test(match[0])) errors.push(`src/App.vue CTA button ${index + 1} must stay disabled`)
-    if (!match[0].includes(cta)) errors.push(`src/App.vue CTA button ${index + 1} must read "${cta}"`)
+  const links = [...app.matchAll(/<a\b[^>]*class="cta-button"[^>]*>[\s\S]*?<\/a>/g)]
+  if (links.length < 2) errors.push('src/App.vue must keep both Play Store CTA links')
+  links.forEach((match, index) => {
+    if (!match[0].includes(`href="${playUrl}"`)) errors.push(`src/App.vue CTA link ${index + 1} must link to ${playUrl}`)
+    if (!match[0].includes(cta)) errors.push(`src/App.vue CTA link ${index + 1} must read "${cta}"`)
   })
   if (!app.includes('Walk product film')) errors.push('src/App.vue hero film label must name Walk product film')
   if (/42:01|42:12/.test(app)) errors.push('src/App.vue hero clip label must not cite the old timer values')
@@ -283,7 +286,7 @@ for (const file of ['README.md', 'AGENTS.md', 'docs/copy.md']) {
   const content = read(file)
   if (!/\bWalk\b/.test(content)) errors.push(`${file} must use the Walk brand name`)
   if (!content.includes(cta)) errors.push(`${file} is missing the CTA "${cta}"`)
-  if (!content.includes('apk/tread-control.apk')) errors.push(`${file} must keep the future APK path apk/tread-control.apk`)
+  if (!content.includes(playUrl)) errors.push(`${file} must include the Play Store URL ${playUrl}`)
   for (const asset of iconAssets) {
     const name = asset.split('/').pop()
     if (!content.includes(name)) errors.push(`${file} is missing the icon asset reference ${name}`)

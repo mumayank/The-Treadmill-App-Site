@@ -8,11 +8,12 @@ Walk talks like a friend who made a treadmill app. Short, warm, plain words.
 - Supporting lines: one short sentence each.
 - Labels and links: 1 to 3 words.
 - No paragraphs. One idea per line.
-- Product name is Walk. The future APK artifact stays `apk/tread-control.apk`.
+- Product name is Walk.
 - Compatibility line stays exact: "Works with treadmills that speak FTMS, WiLink, or KingSmith."
-- Privacy stays tiny: local walks, no account, ads or tracking, Bluetooth only for the treadmill, internet for updates and license checks.
+- Privacy stays tiny: local walks, no account, ads or tracking, Bluetooth only for the treadmill, no internet permission.
 - Website and terms present one complete app. Never mention free or paid versions, tiers, feature locks, trials, subscriptions, paywalls, or pricing. Show all features as part of Walk; the paywall appears only inside the app when the user reaches a non-core feature.
-- CTA reads "Android APK, coming out in a few hours." until `apk/tread-control.apk` ships.
+- CTA reads "Get Walk on Google Play." and links to https://play.google.com/store/apps/details?id=app.treadcontrol.
+- Downloads, APK links, and coming-soon wording are not used.
 - No legal boilerplate or brand-relationship wording.
 - No em dashes or en dashes. Use a hyphen or rewrite.
 - No external assets, analytics or trackers.
@@ -21,7 +22,7 @@ Walk talks like a friend who made a treadmill app. Short, warm, plain words.
 
 - Rendered page copy is in `src/App.vue` and implements these limits: short headlines, one supporting line per section, and short labels. Section components under `src/components/` follow the same limits.
 - Head metadata copy lives in `index.html`: title "Walk | Your treadmill, on your phone" and description "Your treadmill, on your phone. Speed, incline, steps, and tap-to-adjust control on Android."
-- The social card `public/og.png` carries the Walk name and icon, the headline, tagline, exact compatibility line and CTA "Android APK, coming out in a few hours."
+- The social card `public/og.png` carries the Walk name and icon, the headline, tagline, exact compatibility line and CTA "Get Walk on Google Play."
 - There is no separate copy data module. Rules here are canonical. `scripts/verify.mjs` enforces what static checks can cover: heading limits on static markup and heading strings in `.vue` files, the exact compatibility line, banned wording, free, paid, tier and paywall wording, dashes and remote assets.
 
 ## What is in place
@@ -32,4 +33,4 @@ Walk talks like a friend who made a treadmill app. Short, warm, plain words.
 - The social card is a local 1200x630 PNG at `public/og.png`.
 - DM Mono and Caveat imports are narrowed to latin subsets. Bricolage Grotesque and Instrument Sans variable packages ship no latin-only stylesheet, so their full imports stay.
 - `scripts/verify.mjs`, `npm run verify`, the pre-commit hook and the CI verify step gate every commit.
-- The rendered page in `src/App.vue` uses the lean copy limits above, including the exact compatibility line and the disabled "Android APK, coming out in a few hours." call to action.
+- The rendered page in `src/App.vue` uses the lean copy limits above, including the exact compatibility line and the "Get Walk on Google Play." call to action linking to the Play Store listing.
