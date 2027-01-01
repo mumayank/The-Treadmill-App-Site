@@ -1,6 +1,6 @@
 # Media assets
 
-Real Walk screens. Stills come from current Compose Preview renders. The hero clip and its poster come from the current 0.24 debug build on a disposable Android emulator with synthetic data.
+Real Walk screens. Stills come from current Compose Preview renders. The hero film is a 30 second 3D product demo with synthetic app screens, word-timed captions, and original audio. The legacy dashboard clip comes from the current 0.24 debug build on a disposable Android emulator with synthetic data.
 
 All files sit under `public/media/`. The manifest is `public/media/manifest.json`. Paths there are relative to `public/`.
 
@@ -8,6 +8,8 @@ All files sit under `public/media/`. The manifest is `public/media/manifest.json
 
 | Key | File | Source | Size |
 | --- | --- | --- | --- |
+| walk-demo-30s.mp4 | `media/walk-demo-30s.mp4` | 30 second hero film, synthetic 3D and app screens | 1080x1920 H.264 High yuv420p 30fps, AAC stereo 48kHz, about 24 MB |
+| walk-demo-30s-poster.webp | `media/walk-demo-30s-poster.webp` | Hero film frame, summary scene | 1080x1920 WebP, 150 KB |
 | `dashboard.clip` | `media/dashboard-clip.mp4` | Emulator capture | 102 KB, 720x1600, H.264 High, yuv420p, 30 fps, 4.5 s, silent, Dashboard dark |
 | `dashboard.poster` | `media/dashboard-poster.webp` | Clip frame at 4.20 s | 720x1600, Dashboard dark, 00:17:54 |
 | `dashboard.light` / `.dark` | `media/dashboard-{light,dark}.webp` | Compose Preview | 1080x2400, Base theme, running session |

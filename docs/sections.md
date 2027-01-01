@@ -1,6 +1,6 @@
 # Showcase sections
 
-Section components in `src/components/` use scoped styles and follow the site theme tokens. Motion and media helpers (`ShowcaseVideo`, `DeviceFrame`) live in `docs/motion.md`; the continuous theme carousel is detailed in `docs/theme-carousel.md`.
+Section components in `src/components/` use scoped styles and follow the site theme tokens. Motion and media helpers (`ShowcaseVideo`, `WalkFilm`, `DeviceFrame`) live in `docs/motion.md`; the continuous theme carousel is detailed in `docs/theme-carousel.md`.
 
 ## Theme tokens
 

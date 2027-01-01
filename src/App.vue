@@ -4,11 +4,12 @@ import { Bluetooth, Download } from 'lucide-vue-next'
 import DeviceFrame from './components/DeviceFrame.vue'
 import HistoryShowcase from './components/HistoryShowcase.vue'
 import PrivacySection from './components/PrivacySection.vue'
-import ShowcaseVideo from './components/ShowcaseVideo.vue'
+import WalkFilm from './components/WalkFilm.vue'
 import SiteFooter from './components/SiteFooter.vue'
 import SiteHeader from './components/SiteHeader.vue'
 import TermsSection from './components/TermsSection.vue'
 import ThemeCarousel from './components/ThemeCarousel.vue'
+import walkMark from './assets/walk-mark.svg'
 
 const STORAGE_KEY = 'walk-theme'
 const THEME_COLORS = { light: '#f6f2ea', dark: '#0b1119' }
@@ -82,6 +83,8 @@ onBeforeUnmount(() => {
 
 // Paths are relative to the built site root so the Vite base prefix works.
 const media = {
+  film: 'media/walk-demo-30s.mp4',
+  filmPoster: 'media/walk-demo-30s-poster.webp',
   clip: 'media/dashboard-clip.mp4',
   poster: 'media/dashboard-poster.webp',
   dashboardLight: 'media/dashboard-light.webp',
@@ -169,42 +172,39 @@ const themeShots = {
         </div>
 
         <div class="container">
-          <div class="row align-items-center g-4 g-lg-5">
-            <div class="col-lg-7">
-              <div class="hero-copy">
-                <p class="eyebrow">Treadmill companion</p>
-                <h1 id="hero-title">Your treadmill, on your phone.</h1>
-                <p class="hero-sub">Live speed, incline, steps, and tap-to-adjust control.</p>
-                <div class="hero-actions">
-                  <button type="button" class="cta-button" disabled>
-                    <Download :size="18" aria-hidden="true" />
-                    Android APK, coming out in a few hours.
-                  </button>
-                </div>
-                <p class="compat-line">
-                  <Bluetooth :size="15" aria-hidden="true" />
-                  <span>Works with treadmills that speak FTMS, WiLink, or KingSmith.</span>
-                </p>
-              </div>
-            </div>
+          <div class="hero-brand">
+            <img
+              class="hero-mark"
+              :src="walkMark"
+              alt=""
+              width="92"
+              height="92"
+              decoding="async"
+            />
+            <p class="hero-name">Walk</p>
+            <h1 id="hero-title">Your treadmill, on your phone.</h1>
+            <p class="hero-sub">Live speed, incline, steps, and tap-to-adjust control.</p>
+          </div>
 
-            <div class="col-lg-5">
-              <div class="hero-stage">
-                <span class="stage-ring" aria-hidden="true"></span>
-                <span class="stage-glow" aria-hidden="true"></span>
-                <span class="stage-note" aria-hidden="true">11 themes inside</span>
-                <div class="hero-device">
-                  <DeviceFrame aspect="9 / 20" label="Walk live dashboard clip">
-                    <ShowcaseVideo
-                      :src="media.clip"
-                      :poster="media.poster"
-                      label="Walk dashboard clip, rolling timer countdown. Tap the timer to switch to elapsed time and back."
-                      :threshold="0.4"
-                    />
-                  </DeviceFrame>
-                </div>
-              </div>
+          <div class="hero-film">
+            <WalkFilm
+              :src="media.film"
+              :poster="media.filmPoster"
+              label="Walk product film, 30 seconds. Giant controls, themes, summary, history, and belt care."
+            />
+          </div>
+
+          <div class="hero-cta">
+            <div class="hero-actions">
+              <button type="button" class="cta-button" disabled>
+                <Download :size="18" aria-hidden="true" />
+                Android APK, coming out in a few hours.
+              </button>
             </div>
+            <p class="compat-line">
+              <Bluetooth :size="15" aria-hidden="true" />
+              <span>Works with treadmills that speak FTMS, WiLink, or KingSmith.</span>
+            </p>
           </div>
         </div>
       </section>

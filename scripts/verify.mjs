@@ -268,7 +268,7 @@ if (existsSync(join(root, 'src/App.vue'))) {
     if (!/\bdisabled\b/.test(match[0])) errors.push(`src/App.vue CTA button ${index + 1} must stay disabled`)
     if (!match[0].includes(cta)) errors.push(`src/App.vue CTA button ${index + 1} must read "${cta}"`)
   })
-  if (!app.includes('Walk dashboard clip')) errors.push('src/App.vue hero clip label must name Walk')
+  if (!app.includes('Walk product film')) errors.push('src/App.vue hero film label must name Walk product film')
   if (/42:01|42:12/.test(app)) errors.push('src/App.vue hero clip label must not cite the old timer values')
 }
 

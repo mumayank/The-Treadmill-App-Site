@@ -1,7 +1,7 @@
 {
   "version": 1,
   "generated": "2026-12-31",
-  "note": "Real Walk screens: stills rendered from current Compose Preview references with synthetic treadmill data, including a filled consistency calendar.",
+  "note": "All files relative to public/. clip is the original muted hero clip. film is the 30 second sound-on product film used in the hero.",
   "paths": "relative to public/",
   "video": {
     "src": "media/dashboard-clip.mp4",
@@ -577,5 +577,19 @@
       "state": "summary",
       "elapsedSeconds": 2520
     }
-  ]
+  ],
+  "film": {
+    "src": "media/walk-demo-30s.mp4",
+    "poster": "media/walk-demo-30s-poster.webp",
+    "width": 1080,
+    "height": 1920,
+    "durationSeconds": 30,
+    "fps": 30,
+    "muted": false,
+    "loop": true,
+    "playsInline": true,
+    "audio": "AAC stereo 48 kHz",
+    "theme": "Mixed",
+    "note": "30 second product film. 3D animated runner and treadmill, real Walk screens with synthetic demo values, Google Sans captions synced to voiceover, Google Play end card. Background 50% desaturated. Original audio."
+  }
 }

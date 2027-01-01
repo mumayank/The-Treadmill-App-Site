@@ -7,6 +7,15 @@ with fallbacks, so light and dark mode work without component-level overrides.
 - `src/components/DeviceFrame.vue`
 - `src/composables/usePrefersReducedMotion.js`
 
+## WalkFilm
+
+The hero shows the 30 second Walk product film in a 9:16 frame with no side bars. `WalkFilm` lives in `src/components/WalkFilm.vue` and takes `src`, `poster`, and `label` props.
+
+- It tries to autoplay with sound at full volume. If the browser blocks unmuted autoplay, it starts muted and shows a "Tap for sound" prompt over the film.
+- A small mute toggle sits in the top right corner once playback starts.
+- The film loops. It pauses when scrolled out of view or when the tab is hidden, and resumes when it returns.
+- It attempts autoplay in all motion settings. A "Play film" button appears only if the browser blocks both unmuted and muted autoplay.
+
 ## ShowcaseVideo
 
 Silent, chrome-free loop of an app recording. Plays natively in view and resets
