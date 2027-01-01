@@ -192,6 +192,28 @@ for (const file of rootCopyFiles.filter((file) => file !== 'index.html').concat(
   scanLines(file, read(file), (line) => remoteHttp.test(stripPlayUrl(stripAllowed(line))), 'remote URL outside site metadata')
 }
 
+const walkAssetManifest = join(root, 'public/walk-assets/v1/manifest.json')
+if (existsSync(walkAssetManifest)) {
+  try {
+    const manifest = JSON.parse(readFileSync(walkAssetManifest, 'utf8'))
+    for (const [pack, entries] of Object.entries(manifest.packs ?? {})) {
+      for (const entry of entries) {
+        const assetPath = join(root, 'public/walk-assets/v1', entry.name)
+        if (!existsSync(assetPath)) {
+          errors.push(`walk asset missing: ${entry.name} in ${pack}`)
+          continue
+        }
+        const data = readFileSync(assetPath)
+        const hash = createHash('sha256').update(data).digest('hex')
+        if (hash !== entry.sha256) errors.push(`walk asset hash mismatch: ${entry.name}`)
+        if (data.length !== entry.size) errors.push(`walk asset size mismatch: ${entry.name}`)
+      }
+    }
+  } catch (error) {
+    errors.push(`walk asset manifest is invalid: ${error.message}`)
+  }
+}
+
 for (const file of publicFiles) {
   scanLines(file, read(file), (line) => {
     const rest = stripAllowed(line)

@@ -1,0 +1,210 @@
+{
+  "version": 1,
+  "baseUrl": "https://mumayank.github.io/The-Treadmill-App-Site/walk-assets/v1",
+  "packs": {
+    "core": [
+      {
+        "name": "runner.jpg",
+        "sha256": "1f6ac79ff6e7a1dd567bb45646d34ce3b2c672b23a7e8d142e61c0f61751b203",
+        "size": 230707
+      },
+      {
+        "name": "crossing_line.jpg",
+        "sha256": "975b3a5c55f6aa978b92f3b32de3db627374c8f1623919ab7646accb7cda694f",
+        "size": 363263
+      },
+      {
+        "name": "near_finish.jpg",
+        "sha256": "f405d219bc13a53aa8a4703eb190f8f2fbf5aa2fe1a40765e184ecfc0717a167",
+        "size": 175204
+      },
+      {
+        "name": "finish_crowd.jpg",
+        "sha256": "7bf74d9f62ac96b790e4690335232eb6acd77ffb84de74b9656b927f9292580b",
+        "size": 342361
+      },
+      {
+        "name": "city_run.jpg",
+        "sha256": "4c20452a87a9503a67311e1b7ce824137e65bfde690d5cf2777b329009c0858c",
+        "size": 739910
+      },
+      {
+        "name": "exhausted.jpg",
+        "sha256": "76ae3b6d599a778e8f9b097a372944f4492b55d49db1e1df08c08af23a3f2403",
+        "size": 154038
+      },
+      {
+        "name": "motion.jpg",
+        "sha256": "e81cffc0634777f9b570b8c1b5234dac0200dbc1be8f113132b129386048d5ca",
+        "size": 210197
+      },
+      {
+        "name": "urban_scene.jpg",
+        "sha256": "7c02b6bf2200b4b43c42454993cb3587f606e768349da1451116ab43da557f4b",
+        "size": 558237
+      },
+      {
+        "name": "street_race.jpg",
+        "sha256": "8cd7dce3066606c7aa1928a217b0a4835d731db3618af861eec7da02c13face8",
+        "size": 246786
+      },
+      {
+        "name": "park_run.jpg",
+        "sha256": "fd96bc1b5038f4d93073a16d72d28f1baabf96324c2de53fdcaf25f38975cbcb",
+        "size": 408507
+      }
+    ],
+    "paywall": [
+      {
+        "name": "paywall_feature_themes.png",
+        "sha256": "ecdcde883a254a0d5d79c8d84d8191e29c4bfed89044c7e833571c87c1c11b48",
+        "size": 141669
+      },
+      {
+        "name": "paywall_feature_auto_day_night.png",
+        "sha256": "b9958906c666647e8acfff30b8782523b31ac98220d7764328599609b2efa8c7",
+        "size": 184677
+      },
+      {
+        "name": "paywall_feature_full_speed_incline.png",
+        "sha256": "bc8b8385b29b8a42dc4a9ecb82651d96e06538f1d0a2496e8de1f7c78352bcd2",
+        "size": 183236
+      },
+      {
+        "name": "paywall_feature_uncapped_sessions.png",
+        "sha256": "d7591939ac3a0dbdbdcaa6014a7a838aa3aa22fd84f4bcb80fce71ae106cc0b4",
+        "size": 208269
+      },
+      {
+        "name": "paywall_feature_goals_streaks.png",
+        "sha256": "20edfcde34c6b6185bf0450e0569cefaf560c624f60393f00a2a071c3195d4ff",
+        "size": 171345
+      },
+      {
+        "name": "paywall_feature_oiling.png",
+        "sha256": "d3945bd543b02c4ad966ebc29c802fc3436525e2d09b0d6d3c4baf86a0f3bd6c",
+        "size": 181546
+      },
+      {
+        "name": "paywall_feature_health_connect.png",
+        "sha256": "0201149ae1baa00c4a65245e601cbb7a61f23bce2a00db6321ba63c0787e0ab5",
+        "size": 154681
+      },
+      {
+        "name": "paywall_room.png",
+        "sha256": "70b7c447867cb1621671ace920479221457789b64db2e4d40d7b761c415e4ee6",
+        "size": 263980
+      },
+      {
+        "name": "paywall_look_00_base_day.webp",
+        "sha256": "35f1c5b1cf62bf155471f6e072d29314798d23b04f7af5fbf645da631591a59e",
+        "size": 54668
+      },
+      {
+        "name": "paywall_look_01_base_night.webp",
+        "sha256": "09a311931eac37dd00cc476e1263f3bc65561b5ed1c5d4a3688ec96a4b1b37eb",
+        "size": 55214
+      },
+      {
+        "name": "paywall_look_02_editorial_day.webp",
+        "sha256": "1312e5aa52c3dbe4ad4a5dfad76eced4725981be6ae2100d54ef4e570cf7f7b8",
+        "size": 59060
+      },
+      {
+        "name": "paywall_look_03_editorial_night.webp",
+        "sha256": "bbca6a3e1e87dc1db3a046f0acf436934be27bb92728cbf8c485e05678e336c8",
+        "size": 54820
+      },
+      {
+        "name": "paywall_look_04_swiss_day.webp",
+        "sha256": "ba84f183f7c09177cf7cd9a247effa6f49e5bd0444520ee08f400063e3bca018",
+        "size": 56070
+      },
+      {
+        "name": "paywall_look_05_swiss_night.webp",
+        "sha256": "0f3f7377461cb04e647850c2f89b8a306aa1b9e062598c07f933f67c119a12f8",
+        "size": 56624
+      },
+      {
+        "name": "paywall_look_06_brutalist_day.webp",
+        "sha256": "f641483eada4c4a011396b98109f3f51cebdbdeae76c6b1a89d8df099956565f",
+        "size": 64722
+      },
+      {
+        "name": "paywall_look_07_brutalist_night.webp",
+        "sha256": "7a0a9e1f7083dea957a88e2cd55ef07af686e7c2c71e555b979a680e44e80c36",
+        "size": 51888
+      },
+      {
+        "name": "paywall_look_08_calm_day.webp",
+        "sha256": "ee4add2fbd772c88c9221b42433771bdb1ea21fdf769cf50cf145c421e90a1b0",
+        "size": 54802
+      },
+      {
+        "name": "paywall_look_09_calm_night.webp",
+        "sha256": "a12dc1c649aff9649d597e90a3d8a222d64c4db7051421423d9f8dc237107123",
+        "size": 52350
+      },
+      {
+        "name": "paywall_look_10_cluster_day.webp",
+        "sha256": "4f8b204a33dfecc1fa20179d64555c7f2e293e032baa112c12c557e437f8c2a3",
+        "size": 57174
+      },
+      {
+        "name": "paywall_look_11_cluster_night.webp",
+        "sha256": "8d29e4cefa57d1950abeed7113227fa1e1139a65745f9fa384eae8d71820e3b3",
+        "size": 65420
+      },
+      {
+        "name": "paywall_look_12_retro_day.webp",
+        "sha256": "062f3b45705ae262fa0f10b07e120a71a1604d48b2156cd3b575f3a758279bea",
+        "size": 61632
+      },
+      {
+        "name": "paywall_look_13_retro_night.webp",
+        "sha256": "772c3e92775086bfed7f01d319898950bf15f0ea8fddef338b5febf61d4f6117",
+        "size": 60740
+      },
+      {
+        "name": "paywall_look_14_luxury_day.webp",
+        "sha256": "23f75c3e6c8e71a8f96bf8c61e21c3bc6a05b5b893c72f5642a95e21a7b2210d",
+        "size": 53458
+      },
+      {
+        "name": "paywall_look_15_luxury_night.webp",
+        "sha256": "c32b1f6081c818a4d6b76de6feeed406f24bda94266c0db6238a8e5cbbf46ceb",
+        "size": 56818
+      },
+      {
+        "name": "paywall_look_16_playful_day.webp",
+        "sha256": "5a40acdf1a1181504773b5fa15c0f74c242e4e219acdca348def0498aa50c4d1",
+        "size": 61766
+      },
+      {
+        "name": "paywall_look_17_playful_night.webp",
+        "sha256": "1add47d06e2f536d7112b225d30d91e8aeb7e90399bb2327ed7693ae21df175b",
+        "size": 59180
+      },
+      {
+        "name": "paywall_look_18_dashboard_day.webp",
+        "sha256": "d2c916aeb77d0210a5ea90f0ea77a9e4c207313aa7ba1d15a67f4b2ce1687335",
+        "size": 62498
+      },
+      {
+        "name": "paywall_look_19_dashboard_night.webp",
+        "sha256": "63989cf00b583f3ee84cdaf0d7b68c29e8b1e89d75f59fb781460b97b8fd7417",
+        "size": 55654
+      },
+      {
+        "name": "paywall_look_20_hud_day.webp",
+        "sha256": "9e59f8c20f46fd79d219b15d47ac497932645968fc196ef3c281c63afd1d4498",
+        "size": 71222
+      },
+      {
+        "name": "paywall_look_21_hud_night.webp",
+        "sha256": "7daf5c8b83786b5810921c2f1cdb26e255032400bfdd58775423ecc5ab8e1c5a",
+        "size": 63512
+      }
+    ]
+  }
+}

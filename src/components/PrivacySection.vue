@@ -12,6 +12,7 @@
         <li>Health Connect writes are optional and part of Pro.</li>
         <li>Google Play handles Pro purchases.</li>
         <li>Usage analytics and crash reports are sent to Google Firebase.</li>
+        <li>Artwork is downloaded from the public site and cached on your phone.</li>
       </ul>
       <p class="privacy-note">
         The full detailed Privacy Policy is kept as a markdown file in the

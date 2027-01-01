@@ -34,6 +34,10 @@ Health Connect support is a Pro feature and is off until you connect it. After y
 
 Pro is a one-time purchase through Google Play. Google Play processes payment details and may provide Walk with the product identifier, purchase token, purchase state and localized price. Walk uses that information only to unlock Pro and restore your purchase. We do not receive or store card or bank details. Google Play's own privacy policy applies to its processing.
 
+## Artwork downloads
+
+On first run, and when you open Pro screens, Walk downloads optional artwork files from the public project website and stores them on your phone. This keeps the initial app download small. The web host may process standard request details such as IP address, time and user agent to serve the files. Walk does not send your walk history, treadmill details or Health Connect data in these requests. You can skip the first download and keep using Walk with simple built-in fallbacks.
+
 ## Analytics and crash reports
 
 Walk uses Google Analytics for Firebase (Firebase Analytics) and Firebase Crashlytics, provided by Google, to understand how the app is used and to diagnose crashes.
