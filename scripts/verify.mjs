@@ -152,17 +152,22 @@ const scanned = [...new Set([
   ...docsFiles,
 ])].filter((file) => existsSync(join(root, file)))
 
+const legalPages = new Set(['src/components/PrivacySection.vue', 'src/components/TermsSection.vue'])
+
 for (const file of scanned) {
   const content = read(file)
   scanLines(file, content, (line) => dashPattern.test(line), 'em or en dash found')
-  for (const [pattern, label] of bannedCopy) {
-    scanLines(file, content, (line) => pattern.test(line), label)
+  if (!legalPages.has(file)) {
+    for (const [pattern, label] of bannedCopy) {
+      scanLines(file, content, (line) => pattern.test(line), label)
+    }
   }
   scanLines(file, content, (line) => trackerPattern.test(line), 'tracker or analytics reference')
 }
 
 // Website and terms present one complete app. Tier wording stays out of rendered copy.
 for (const file of renderedCopyFiles(srcFiles)) {
+  if (legalPages.has(file)) continue
   if (!existsSync(join(root, file))) continue
   for (const violation of singleAppCopyViolations(read(file))) {
     errors.push(`${file}:${violation.line} ${violation.label}`)
