@@ -10,13 +10,13 @@ Walk talks like a friend who made a treadmill app. Short, warm, plain words.
 - No paragraphs. One idea per line.
 - Product name is Walk.
 - Compatibility line stays exact: "Works with treadmills that speak FTMS, WiLink, or KingSmith."
-- Privacy stays tiny: local walks, no account, ads or tracking, Bluetooth only for the treadmill, no internet permission.
+- Privacy stays tiny: local walks, no account or ads, Bluetooth only for the treadmill, and Firebase Analytics and Crashlytics disclosed in the privacy page.
 - Website and terms present one complete app. Never mention free or paid versions, tiers, feature locks, trials, subscriptions, paywalls, or pricing. Show all features as part of Walk; the paywall appears only inside the app when the user reaches a non-core feature.
 - CTA reads "Get Walk on Google Play." and links to https://play.google.com/store/apps/details?id=app.treadcontrol.
 - Downloads, APK links, and coming-soon wording are not used.
 - No legal boilerplate or brand-relationship wording.
 - No em dashes or en dashes. Use a hyphen or rewrite.
-- No external assets, analytics or trackers.
+- No external runtime assets, ad trackers or outside scripts. App analytics are disclosed in the privacy page.
 
 ## Where copy lives
 

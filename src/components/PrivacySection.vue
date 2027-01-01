@@ -1,15 +1,17 @@
 <template>
   <section class="privacy" aria-label="Privacy summary">
     <div class="privacy-card">
-      <p class="privacy-updated">Privacy Policy. Effective January 1, 2027.</p>
+      <p class="privacy-updated">Privacy Policy. Effective January 2, 2027.</p>
       <p class="privacy-lede">
         Walk keeps your walks, history and settings on your phone. There is no
-        account, no ads and no tracking.
+        account and no ads. Firebase Analytics and Crashlytics help us
+        understand usage and fix crashes.
       </p>
       <ul class="privacy-points">
         <li>Bluetooth lets the app talk to your treadmill.</li>
         <li>Health Connect writes are optional and part of Pro.</li>
         <li>Google Play handles Pro purchases.</li>
+        <li>Usage analytics and crash reports are sent to Google Firebase.</li>
       </ul>
       <p class="privacy-note">
         The full detailed Privacy Policy is kept as a markdown file in the
